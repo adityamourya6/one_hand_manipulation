@@ -50,7 +50,7 @@
          TOP:    robot arm connects to Franka palm flange (at body origin of adapter_top)
          MIDDLE: slotted spool hangs on U-rack tines
          BOTTOM: Franka fingers (the actual end effector)                         -->
-    <body name="tool_physical_franka_hand" pos="-0.59 -1.2 0.533" quat="0.9238795 0 0 0.3826834">
+    <body name="tool_physical_franka_hand" pos="0 -0.8999999999999999 0" quat="0.9238795 0 0 0.3826834">
       <freejoint/>
       <inertial mass="1.5" pos="0 0 -0.05" diaginertia="0.01 0.01 0.005"/>
 
@@ -58,15 +58,15 @@
       <body name="franka_hand_adapter_top" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
         <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
         <!-- VISUAL: Franka Hand Palm Base -->
-        <geom mesh="franka_hand_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
-        <geom mesh="franka_hand_1" material="franka_black" contype="0" conaffinity="0" group="2"/>
-        <geom mesh="franka_hand_2" material="franka_black" contype="0" conaffinity="0" group="2"/>
-        <geom mesh="franka_hand_3" material="franka_white" contype="0" conaffinity="0" group="2"/>
-        <geom mesh="franka_hand_4" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
-        <geom mesh="franka_hand_c" group="3"/>
+        <geom type="mesh" mesh="franka_hand_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_1" material="franka_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_2" material="franka_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_3" material="franka_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_4" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_c" group="3"/>
 
         <!-- VISUAL: Franka Hand Base (MALE slotted pattern) flush with the flat back -->
-        <body name="adapter_male_base" pos="0 0 -0.01">
+        <body name="franka_adapter_male_base" pos="0 0 -0.01">
             <geom type="mesh" mesh="franka_adapter_male" material="franka_black" contype="0" conaffinity="0" group="2"/>
         </body>
 
@@ -116,9 +116,5 @@
     <joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/>
   </equality>
 
-  <actuator>
-    <general class="franka_hand" name="franka_actuator8" tendon="franka_split"
-      forcerange="-100 100" ctrlrange="0 255"
-      gainprm="0.01568627451 0 0" biasprm="0 -100 -10"/>
-  </actuator>
+  
 </mujoco>
