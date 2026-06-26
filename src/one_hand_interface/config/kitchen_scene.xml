@@ -83,6 +83,51 @@
 <geom type="box" size="0.01 0.01 0.015" pos="-0.84 0.5055000000000001 0.485" material="red_metal" contype="1" conaffinity="1"/>
     </body>
 
+    
+    <!-- The Dual-Tier Skeleton Rack -->
+    <body name="metal_rack_frame" pos="0 0 0">
+      <!-- ================= SKELETON RACK ================= -->
+<geom type="cylinder" size="0.02 0.8" pos="-0.85 -0.6 -0.05" material="black" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.02 0.8" pos="-0.85 0.6 -0.05" material="black" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.02 0.7" pos="-0.85 0 0.1" euler="1.570796 0 0" material="black" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.02 0.7" pos="-0.85 0 0.5" euler="1.570796 0 0" material="black" contype="1" conaffinity="1"/>
+<!-- Slot for shadow_dexee.xml (Tier: bottom) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.591 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.591 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.20900000000000002 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.20900000000000002 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for allegro_hand.xml (Tier: bottom) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.1464 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.1464 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.1464 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.1464 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for shadow_dex_ee.xml (Tier: bottom) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.21825000000000003 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.21825000000000003 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.58175 0.08" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.58175 0.1" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for power_drill.xml (Tier: top) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.5817 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.5817 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.3183 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.3183 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for robotiq_2f85.xml (Tier: top) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.255 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.255 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 -0.045 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 -0.045 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for cobot_pump.xml (Tier: top) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.06359999999999999 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.06359999999999999 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.2364 0.48" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.2364 0.5" material="red_metal" contype="1" conaffinity="1"/>
+<!-- Slot for franka_hand.xml (Tier: top) -->
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.325 0.5184" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.325 0.5384" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="box" size="0.05 0.01 0.01" pos="-0.80 0.575 0.5184" material="red_metal" contype="1" conaffinity="1"/>
+<geom type="cylinder" size="0.005 0.03" pos="-0.75 0.575 0.5384" material="red_metal" contype="1" conaffinity="1"/>
+    </body>
+
     </worldbody>
     <!-- High fidelity scanned objects -->
     <include file="o/brisk_tea/prefixed.xml"/>
@@ -93,6 +138,34 @@
     <include file="o/robosuite_objects/cereal.xml"/>
     <include file="o/robosuite_objects/milk.xml"/>
     <include file="o/robosuite_objects/bread.xml"/>
+
+
+    <!-- The 7 Dynamic Tools -->
+    <include file="tools/placed_tools/franka_hand.xml"/>
+    <include file="tools/placed_tools/allegro_hand.xml"/>
+    <include file="tools/placed_tools/shadow_dex_ee.xml"/>
+    <include file="tools/placed_tools/shadow_dexee.xml"/>
+    <include file="tools/placed_tools/power_drill.xml"/>
+    <include file="tools/placed_tools/cobot_pump.xml"/>
+    <include file="tools/placed_tools/robotiq_2f85.xml"/>
+
+
+  <equality>
+    <weld name="tool_to_rack_shadow_dexee" body1="metal_rack_frame" body2="tool_physical_shadow_dexee" active="true"/>
+<weld name="robot_to_tool_shadow_dexee" body1="link7" body2="tool_physical_shadow_dexee" active="false"/>
+<weld name="tool_to_rack_allegro_hand" body1="metal_rack_frame" body2="tool_physical_allegro_hand" active="true"/>
+<weld name="robot_to_tool_allegro_hand" body1="link7" body2="tool_physical_allegro_hand" active="false"/>
+<weld name="tool_to_rack_shadow_dex_ee" body1="metal_rack_frame" body2="tool_physical_shadow_dex_ee" active="true"/>
+<weld name="robot_to_tool_shadow_dex_ee" body1="link7" body2="tool_physical_shadow_dex_ee" active="false"/>
+<weld name="tool_to_rack_power_drill" body1="metal_rack_frame" body2="tool_physical_power_drill" active="true"/>
+<weld name="robot_to_tool_power_drill" body1="link7" body2="tool_physical_power_drill" active="false"/>
+<weld name="tool_to_rack_robotiq_2f85" body1="metal_rack_frame" body2="tool_physical_robotiq_2f85" active="true"/>
+<weld name="robot_to_tool_robotiq_2f85" body1="link7" body2="tool_physical_robotiq_2f85" active="false"/>
+<weld name="tool_to_rack_cobot_pump" body1="metal_rack_frame" body2="tool_physical_cobot_pump" active="true"/>
+<weld name="robot_to_tool_cobot_pump" body1="link7" body2="tool_physical_cobot_pump" active="false"/>
+<weld name="tool_to_rack_franka_hand" body1="metal_rack_frame" body2="tool_physical_franka_hand" active="true"/>
+<weld name="robot_to_tool_franka_hand" body1="link7" body2="tool_physical_franka_hand" active="false"/>
+  </equality>
 
 
     <!-- The 7 Dynamic Tools -->

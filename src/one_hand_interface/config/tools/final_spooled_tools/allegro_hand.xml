@@ -135,15 +135,25 @@
 
   <worldbody>
     <body name="tool_physical_allegro_hand" pos="0 -0.5999999999999999 0" quat="0.9238795 0 0 0.3826834" childclass="allegro_right">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>
       <inertial mass="2.5" pos="0 0 -0.12" diaginertia="0.02 0.02 0.01"/>
 
       <!-- 1. Custom Male Adapter (Flipped 180deg so flat base is at Z=-0.019, pegs pointing UP at Z=0 towards bare robot wrist) -->
       <body name="allegro_custom_adapter" pos="0 0 0" quat="0 1 0 0">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="franka_adapter_male" material="allegro_franka_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.2928m) -->
-        <geom type="box" size="0.02 0.0542 0.003" pos="0 0.0922 0.019" material="allegro_black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.02 0.0542 0.003" pos="0 -0.0922 0.019" material="allegro_black" contype="0" conaffinity="0" group="2"/>
+        <!-- 12x12mm Square Hole carved into LEFT spool (Center Y=0.1384) -->
+        <geom type="box" size="0.0200 0.0472 0.0030" pos="0.0000 0.0852 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 0.1454 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 0.1384 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 0.1384 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <!-- 12x12mm Square Hole carved into RIGHT spool (Center Y=-0.1384) -->
+        <geom type="box" size="0.0200 0.0472 0.0030" pos="0.0000 -0.0852 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 -0.1454 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 -0.1384 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 -0.1384 0.0190" material="allegro_black" contype="1" conaffinity="1" group="2"/>
 
         <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="allegro_franka_black" contype="0" conaffinity="0" group="2"/>
         <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="allegro_franka_black" contype="0" conaffinity="0" group="2"/>
@@ -159,29 +169,36 @@
       <!-- We flip the hand 180 degrees around X (quat="0 0 1 0") so it hangs down and keeps its correct left/right orientation. -->
       <!-- Translating the cylinder to the center of the visual X-axis block. -->
       <body name="allegro_hand_tool_connector" pos="-0.0093 0 -0.194">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
         <!-- Flipped 180 degrees around X so the wrist faces UP and fingers face DOWN -->
         <body name="palm" quat="0 0 1 0" childclass="allegro_right">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                   <!-- <inertial mass="0.4154" pos="0 0 0.0475" diaginertia="1e-4 1e-4 1e-4"/> -->
                   <geom type="mesh" class="allegro_palm_visual" mesh="base_link"/>
                   <geom class="allegro_palm_collision"/>
                   <!-- First finger -->
                   <body name="ff_base" pos="0 0.0435 -0.001542" quat="0.999048 -0.0436194 0 0">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                     <joint name="ffj0" class="allegro_base"/>
                     <geom class="allegro_base_visual"/>
                     <geom class="allegro_base_collision"/>
                     <body name="ff_proximal" pos="0 0 0.0164">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                       <joint name="ffj1" class="allegro_proximal"/>
                       <geom class="allegro_proximal_visual"/>
                       <geom class="allegro_proximal_collision"/>
                       <body name="ff_medial" pos="0 0 0.054">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                         <joint name="ffj2" class="allegro_medial"/>
                         <geom class="allegro_medial_visual"/>
                         <geom class="allegro_medial_collision"/>
                         <body name="ff_distal" pos="0 0 0.0384">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                           <joint name="ffj3" class="allegro_distal"/>
                           <geom class="allegro_distal_visual"/>
                           <geom class="allegro_distal_collision"/>
                           <body name="ff_tip">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                             <geom class="allegro_fingertip_visual"/>
                             <geom class="allegro_fingertip_collision"/>
                           </body>
@@ -191,22 +208,27 @@
                   </body>
                   <!-- Middle finger -->
                   <body name="mf_base" pos="0 0 0.0007">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                     <joint name="mfj0" class="allegro_base"/>
                     <geom class="allegro_base_visual"/>
                     <geom class="allegro_base_collision"/>
                     <body name="mf_proximal" pos="0 0 0.0164">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                       <joint name="mfj1" class="allegro_proximal"/>
                       <geom class="allegro_proximal_visual"/>
                       <geom class="allegro_proximal_collision"/>
                       <body name="mf_medial" pos="0 0 0.054">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                         <joint name="mfj2" class="allegro_medial"/>
                         <geom class="allegro_medial_visual"/>
                         <geom class="allegro_medial_collision"/>
                         <body name="mf_distal" pos="0 0 0.0384">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                           <joint name="mfj3" class="allegro_distal"/>
                           <geom class="allegro_distal_visual"/>
                           <geom class="allegro_distal_collision"/>
                           <body name="mf_tip">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                             <geom class="allegro_fingertip_visual"/>
                             <geom class="allegro_fingertip_collision"/>
                           </body>
@@ -216,22 +238,27 @@
                   </body>
                   <!-- Ring finger -->
                   <body name="rf_base" pos="0 -0.0435 -0.001542" quat="0.999048 0.0436194 0 0">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                     <joint name="rfj0" class="allegro_base"/>
                     <geom class="allegro_base_visual"/>
                     <geom class="allegro_base_collision"/>
                     <body name="rf_proximal" pos="0 0 0.0164">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                       <joint name="rfj1" class="allegro_proximal"/>
                       <geom class="allegro_proximal_visual"/>
                       <geom class="allegro_proximal_collision"/>
                       <body name="rf_medial" pos="0 0 0.054">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                         <joint name="rfj2" class="allegro_medial"/>
                         <geom class="allegro_medial_visual"/>
                         <geom class="allegro_medial_collision"/>
                         <body name="rf_distal" pos="0 0 0.0384">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                           <joint name="rfj3" class="allegro_distal"/>
                           <geom class="allegro_distal_visual"/>
                           <geom class="allegro_distal_collision"/>
                           <body name="rf_tip">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                             <geom class="allegro_fingertip_visual"/>
                             <geom class="allegro_fingertip_collision"/>
                           </body>
@@ -241,22 +268,27 @@
                   </body>
                   <!-- Thumb -->
                   <body name="th_base" pos="-0.0182 0.019333 -0.045987" quat="0.477714 -0.521334 -0.521334 -0.477714">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                     <joint name="thj0" class="allegro_thumb_base"/>
                     <geom type="mesh" class="allegro_visual" mesh="link_12.0_right"/>
                     <geom class="allegro_thumb_base_collision"/>
                     <body name="th_proximal" pos="-0.027 0.005 0.0399">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                       <joint name="thj1" class="allegro_thumb_proximal"/>
                       <geom type="mesh" class="allegro_visual" mesh="link_13.0"/>
                       <geom class="allegro_thumb_proximal_collision"/>
                       <body name="th_medial" pos="0 0 0.0177">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                         <joint name="thj2" class="allegro_thumb_medial"/>
                         <geom type="mesh" class="allegro_visual" mesh="link_14.0"/>
                         <geom class="allegro_thumb_medial_collision"/>
                         <body name="th_distal" pos="0 0 0.0514">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                           <joint name="thj3" class="allegro_thumb_distal"/>
                           <geom type="mesh" class="allegro_visual" mesh="link_15.0"/>
                           <geom class="allegro_thumb_distal_collision"/>
                           <body name="th_tip">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
                             <geom class="allegro_thumbtip_visual"/>
                             <geom class="allegro_thumbtip_collision"/>
                           </body>

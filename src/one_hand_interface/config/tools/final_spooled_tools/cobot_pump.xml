@@ -17,15 +17,25 @@
 
   <worldbody>
     <body name="tool_physical_cobot_pump" pos="0 0.6000000000000001 0" quat="0.9238795 0 0 0.3826834">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>
       <inertial mass="2.0" pos="0 0 -0.1" diaginertia="0.02 0.02 0.01"/>
 
       <!-- 1. Custom Male Adapter (Flipped 180deg so flat base is at Z=-0.019, pegs pointing UP at Z=0 towards bare robot wrist) -->
       <body name="pump_custom_adapter" pos="0 0 0" quat="0 1 0 0">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
         <geom type="mesh" mesh="franka_adapter_male" material="pump_franka_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.1728m) -->
-        <geom type="box" size="0.02 0.0242 0.003" pos="0 0.0622 0.019" material="black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.02 0.0242 0.003" pos="0 -0.0622 0.019" material="black" contype="0" conaffinity="0" group="2"/>
+        <!-- 12x12mm Square Hole carved into LEFT spool (Center Y=0.0784) -->
+        <geom type="box" size="0.0200 0.0172 0.0030" pos="0.0000 0.0552 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 0.0854 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 0.0784 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 0.0784 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <!-- 12x12mm Square Hole carved into RIGHT spool (Center Y=-0.0784) -->
+        <geom type="box" size="0.0200 0.0172 0.0030" pos="0.0000 -0.0552 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 -0.0854 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 -0.0784 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 -0.0784 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
 
         <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="pump_franka_black" contype="0" conaffinity="0" group="2"/>
         <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="pump_franka_black" contype="0" conaffinity="0" group="2"/>
@@ -38,6 +48,7 @@
       <!-- 3. Cobot Pump Body -->
       <!-- The pump's top is at its local Z=0. We place it at Z=-0.029 to touch the bottom of the spacer plane. -->
       <body name="cobot_pump_tool_connector" pos="0 0 -0.029">
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
         <geom type="cylinder" size="0.035 0.04" pos="0 0 -0.04" rgba="0.8 0.2 0.2 1" contype="1" conaffinity="1" mass="0.5"/>
         <geom type="cylinder" size="0.01  0.03" pos="0 0 -0.11" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1"/>
       </body>
