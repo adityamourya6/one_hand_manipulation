@@ -115,7 +115,7 @@
     <mesh file="assets/finger_1.obj"/>
     
     <!-- Custom Composite Male Adapter -->
-    <mesh name="franka_adapter_male" file="../urdf/external_tools/franka_adapter_male_final.obj"/>
+    <mesh name="franka_adapter_male" file="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
   </asset>
 
   <worldbody>

@@ -55,7 +55,7 @@
       <inertial mass="1.5" pos="0 0 -0.05" diaginertia="0.01 0.01 0.005"/>
 
       <!-- ROBOT SIDE: Franka palm base (flange plate at body origin = top of assembly) -->
-      <body name="franka_hand_adapter_top" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+      <body name="franka_hand_adapter_top" pos="0 0 0" quat="1 0 0 0">
         <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
         <!-- VISUAL: Franka Hand Palm Base -->
         <geom type="mesh" mesh="franka_hand_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
