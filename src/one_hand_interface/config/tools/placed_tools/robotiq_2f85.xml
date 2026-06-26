@@ -65,7 +65,7 @@
     </asset>
 
   <worldbody>
-    <body pos="-0.75 -0.15 0.5" quat="1 0 0 0" name="tool_physical_robotiq_2f85" childclass="robotiq_2f85">
+    <body pos="-0.675 -0.15 0.5324" quat="1 0 0 0" name="tool_physical_robotiq_2f85" childclass="robotiq_2f85">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
 <geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>
@@ -78,19 +78,19 @@
         <geom type="mesh" mesh="franka_adapter_male" material="robotiq_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.2100m) -->
         <!-- 12x12mm Square Hole carved into LEFT spool (Center Y=0.0970) -->
-        <geom type="box" size="0.0200 0.0265 0.0030" pos="0.0000 0.0645 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 0.1040 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 0.0970 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 0.0970 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0265 0.0030" pos="0.0000 0.0645 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 0.1040 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 0.0970 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 0.0970 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
         <!-- 12x12mm Square Hole carved into RIGHT spool (Center Y=-0.0970) -->
-        <geom type="box" size="0.0200 0.0265 0.0030" pos="0.0000 -0.0645 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 -0.1040 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 -0.0970 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
-        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 -0.0970 0.0190" material="black" contype="1" conaffinity="1" group="2"/>
+        <geom type="box" size="0.0200 0.0265 0.0030" pos="0.0000 -0.0645 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0200 0.0010 0.0030" pos="0.0000 -0.1040 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="0.0130 -0.0970 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.0070 0.0060 0.0030" pos="-0.0130 -0.0970 -0.0100" material="black" contype="1" conaffinity="1" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
 
         <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="robotiq_black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="robotiq_black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="robotiq_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="robotiq_black" contype="0" conaffinity="0" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="robotiq_black" contype="0" conaffinity="0" group="2" solref="0.001 1" solimp="0.99 0.99 0.001"/>
       </body>
 
       <!-- 2. Flat Plane Spacer (Covers the native Robotiq base_mount pins and provides a flush surface) -->

@@ -50,7 +50,7 @@
          TOP:    robot arm connects to Franka palm flange (at body origin of adapter_top)
          MIDDLE: slotted spool hangs on U-rack tines
          BOTTOM: Franka fingers (the actual end effector)                         -->
-    <body pos="-0.75 0.45 0.5384" quat="0 1 0 0" name="tool_physical_franka_hand">
+    <body pos="-0.675 0.45 0.5324" quat="0 1 0 0" name="tool_physical_franka_hand">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
 <geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>
@@ -77,16 +77,16 @@
             <!-- Physical Docking Spools (12x12mm Square Holes, Centered at Span 0.131m -> Y = +/- 0.0655m) -->
             <!-- Physical Docking Spools (12x12mm Square Holes, Centered at Span 0.250m -> Y = +/- 0.125m) -->
             <!-- LEFT SPOOL (+Y) -->
-            <geom type="box" size="0.015 0.04225 0.003" pos="0 0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_bridge"/>
-            <geom type="box" size="0.015 0.00115 0.003" pos="0 0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_outer"/>
-            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_front"/>
-            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_back"/>
+            <geom type="box" size="0.015 0.04225 0.003" pos="0 0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_bridge" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.015 0.00115 0.003" pos="0 0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_outer" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_front" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_back" solref="0.001 1" solimp="0.99 0.99 0.001"/>
             
             <!-- RIGHT SPOOL (-Y) -->
-            <geom type="box" size="0.015 0.04225 0.003" pos="0 -0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_bridge"/>
-            <geom type="box" size="0.015 0.00115 0.003" pos="0 -0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_outer"/>
-            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_front"/>
-            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_back"/>
+            <geom type="box" size="0.015 0.04225 0.003" pos="0 -0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_bridge" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.015 0.00115 0.003" pos="0 -0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_outer" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_front" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_back" solref="0.001 1" solimp="0.99 0.99 0.001"/>
         </body>
 
         <body name="franka_hand_fingers" pos="0 0 0" childclass="franka_hand">
