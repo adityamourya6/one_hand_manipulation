@@ -4,10 +4,6 @@
 
   <option integrator="implicitfast" cone="elliptic" noslip_iterations="5" noslip_tolerance="0"/>
 
-  <visual>
-    <rgba haze="1 1 1 1" fog="1 1 1 1"/>
-    <headlight ambient="1 1 1" diffuse="1 1 1" specular="1 1 1"/>
-  </visual>
 
   <default>
     <site group="3" rgba="1 0 0 1" size="0.001"/>
@@ -69,8 +65,8 @@
       <body name="shadow_ee_adapter_male_base" pos="0 0 0">
           <geom type="mesh" mesh="franka_adapter_male" material="shadow_ee_jet_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.3820m) -->
-        <geom type="box" size="0.02 0.0765 0.003" pos="0 0.1145 0.019" material="black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.02 0.0765 0.003" pos="0 -0.1145 0.019" material="black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0765 0.003" pos="0 0.1145 0.01" material="black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0765 0.003" pos="0 -0.1145 0.01" material="black" contype="0" conaffinity="0" group="2"/>
 
           <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="shadow_ee_jet_black" contype="0" conaffinity="0" group="2"/>
           <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="shadow_ee_jet_black" contype="0" conaffinity="0" group="2"/>

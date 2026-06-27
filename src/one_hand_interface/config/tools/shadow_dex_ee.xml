@@ -118,8 +118,8 @@
         <body name="shadow_dex_adapter_male_base" pos="0 0 0" quat="0 1 0 0">
             <geom type="mesh" mesh="franka_adapter_male" material="shadow_dex_franka_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.3635m) -->
-        <geom type="box" size="0.02 0.0719 0.003" pos="0 0.1099 0.019" material="shadow_dex_black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.02 0.0719 0.003" pos="0 -0.1099 0.019" material="shadow_dex_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0719 0.003" pos="0 0.1099 0.01" material="shadow_dex_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0719 0.003" pos="0 -0.1099 0.01" material="shadow_dex_black" contype="0" conaffinity="0" group="2"/>
 
             <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="shadow_dex_franka_black" contype="0" conaffinity="0" group="2"/>
             <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="shadow_dex_franka_black" contype="0" conaffinity="0" group="2"/>

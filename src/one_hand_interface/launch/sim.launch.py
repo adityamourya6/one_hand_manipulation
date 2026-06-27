@@ -1,7 +1,7 @@
 import os
 import launch
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -126,6 +126,7 @@ def launch_setup(context, *args, **kwargs):
 def generate_launch_description():
     return LaunchDescription(
         [
+            SetEnvironmentVariable("LD_PRELOAD", "/home/mourya/one_hand_ws/scratch/libfastrtps_shim.so"),
             DeclareLaunchArgument(
                 "rviz", default_value="true", description="Start RViz2 automatically with this launch file."
             ),

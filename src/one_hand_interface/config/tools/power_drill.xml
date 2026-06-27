@@ -24,8 +24,8 @@
       <body name="drill_custom_adapter" pos="0 0 0" quat="0 1 0 0">
         <geom type="mesh" mesh="franka_adapter_male" material="drill_franka_black" contype="0" conaffinity="0" group="2"/>
         <!-- Dynamic Rectangular Spools (Target Span: 0.2634m) -->
-        <geom type="box" size="0.02 0.0468 0.003" pos="0 0.0848 0.019" material="black" contype="0" conaffinity="0" group="2"/>
-        <geom type="box" size="0.02 0.0468 0.003" pos="0 -0.0848 0.019" material="black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0468 0.003" pos="0 0.0848 0.01" material="black" contype="0" conaffinity="0" group="2"/>
+        <geom type="box" size="0.02 0.0468 0.003" pos="0 -0.0848 0.01" material="black" contype="0" conaffinity="0" group="2"/>
 
         <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="drill_franka_black" contype="0" conaffinity="0" group="2"/>
         <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="drill_franka_black" contype="0" conaffinity="0" group="2"/>
