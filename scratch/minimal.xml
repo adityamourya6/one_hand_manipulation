@@ -1,0 +1,7 @@
+<mujoco>
+  <include file="src/one_hand_interface/config/panda.xml"/>
+  <include file="src/one_hand_interface/config/tools/placed_tools/franka_hand.xml"/>
+  <equality>
+    <weld name="robot_to_tool_franka_hand" body1="link7" body2="tool_physical_franka_hand" active="false"/>
+  </equality>
+</mujoco>

@@ -1,0 +1,324 @@
+<mujoco model="right_shadow_hand">
+  
+
+  <option cone="elliptic" impratio="10" />
+
+  <default>
+    <default class="act_shadow_dex_ee_right_hand">
+      <mesh scale="0.001 0.001 0.001" />
+      <joint axis="1 0 0" damping="0.05" armature="0.0002" frictionloss="0.01" />
+      <position forcerange="-1 1" />
+
+      <default class="act_shadow_dex_ee_wrist">
+        <joint damping="0.5" />
+        <default class="act_shadow_dex_ee_wrist_y">
+          <joint axis="0 1 0" range="-0.523599 0.174533" />
+          <position kp="10" ctrlrange="-0.523599 0.174533" forcerange="-10 10" />
+        </default>
+        <default class="act_shadow_dex_ee_wrist_x">
+          <joint range="-0.698132 0.488692" />
+          <position kp="8" ctrlrange="-0.698132 0.488692" forcerange="-5 5" />
+        </default>
+      </default>
+
+      <default class="act_shadow_dex_ee_thumb">
+        <default class="act_shadow_dex_ee_thbase">
+          <joint axis="0 0 -1" range="-1.0472 1.0472" />
+          <position kp="0.4" ctrlrange="-1.0472 1.0472" forcerange="-3 3" />
+        </default>
+        <default class="act_shadow_dex_ee_thproximal">
+          <joint range="0 1.22173" />
+          <position ctrlrange="0 1.22173" forcerange="-2 2" />
+        </default>
+        <default class="act_shadow_dex_ee_thhub">
+          <joint range="-0.20944 0.20944" />
+          <position kp="0.5" ctrlrange="-0.20944 0.20944" />
+        </default>
+        <default class="act_shadow_dex_ee_thmiddle">
+          <joint axis="0 -1 0" range="-0.698132 0.698132" />
+          <position kp="1.5" ctrlrange="-0.698132 0.698132" />
+        </default>
+        <default class="act_shadow_dex_ee_thdistal">
+          <joint range="-0.261799 1.5708" />
+          <position ctrlrange="-0.261799 1.5708" />
+        </default>
+      </default>
+
+      <default class="act_shadow_dex_ee_metacarpal">
+        <joint axis="0.573576 0 0.819152" range="0 0.785398" />
+        <position ctrlrange="0 0.785398" />
+      </default>
+      <default class="act_shadow_dex_ee_knuckle">
+        <joint axis="0 -1 0" range="-0.349066 0.349066" />
+        <position ctrlrange="-0.349066 0.349066" />
+      </default>
+      <default class="act_shadow_dex_ee_proximal">
+        <joint range="-0.261799 1.5708" />
+        <position ctrlrange="-0.261799 1.5708" />
+      </default>
+      <default class="act_shadow_dex_ee_middle_distal">
+        <joint range="0 1.5708" />
+        <position kp="0.5" ctrlrange="0 3.1415" />
+      </default>
+
+      <default class="act_shadow_dex_ee_plastic">
+        <geom solimp="0.5 0.99 0.0001" solref="0.005 1" />
+        <default class="act_shadow_dex_ee_plastic_visual">
+          <geom type="mesh" material="act_shadow_dex_ee_black" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="act_shadow_dex_ee_plastic_collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="act_shadow_dex_ee_franka_white" rgba="1 1 1 1" />
+    <material name="act_shadow_dex_ee_franka_off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material name="act_shadow_dex_ee_franka_black" rgba="0.25 0.25 0.25 1" />
+    <mesh name="act_shadow_dex_ee_franka_hand_c" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand.stl" />
+    <mesh name="act_shadow_dex_ee_franka_hand_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj" />
+    <mesh name="act_shadow_dex_ee_franka_hand_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_1.obj" />
+    <mesh name="act_shadow_dex_ee_franka_hand_2" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_2.obj" />
+    <mesh name="act_shadow_dex_ee_franka_hand_3" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj" />
+    <mesh name="act_shadow_dex_ee_franka_hand_4" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_4.obj" />
+    <material name="act_shadow_dex_ee_black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="act_shadow_dex_ee_gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="act_shadow_dex_ee_metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/mounting_plate.obj" name="act_shadow_dex_ee_mounting_plate" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_0.obj" name="act_shadow_dex_ee_forearm_0" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_1.obj" name="act_shadow_dex_ee_forearm_1" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_collision.obj" name="act_shadow_dex_ee_forearm_collision" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/wrist.obj" name="act_shadow_dex_ee_wrist" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/palm.obj" name="act_shadow_dex_ee_palm" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_knuckle.obj" name="act_shadow_dex_ee_f_knuckle" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_proximal.obj" name="act_shadow_dex_ee_f_proximal" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_middle.obj" name="act_shadow_dex_ee_f_middle" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_distal_pst.obj" name="act_shadow_dex_ee_f_distal_pst" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/lf_metacarpal.obj" name="act_shadow_dex_ee_lf_metacarpal" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_proximal.obj" name="act_shadow_dex_ee_th_proximal" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_middle.obj" name="act_shadow_dex_ee_th_middle" />
+    <mesh class="act_shadow_dex_ee_right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_distal_pst.obj" name="act_shadow_dex_ee_th_distal_pst" />
+    </asset>
+
+  <worldbody>
+    <body name="act_shadow_dex_ee_tool_physical_shadow_dex_ee" pos="3.0 3.7 0.15" quat="0.7071068 0.7071068 0 0" childclass="act_shadow_dex_ee_right_hand">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+      <freejoint />
+      <inertial mass="2.5" pos="0 0 -0.12" diaginertia="0.02 0.02 0.01" />
+
+      
+      <body name="act_shadow_dex_ee_shadow_dex_ee_adapter_top">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+        <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+        
+        
+        
+        <body name="act_shadow_dex_ee_adapter_male_base" pos="0 0 0" quat="0 1 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+            <geom type="mesh" mesh="franka_adapter_male" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
+        </body>
+        
+        <body name="act_shadow_dex_ee_shadow_dex_ee_tool_connector" pos="0 0 -0.023">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+            <body name="act_shadow_dex_ee_rh_forearm" childclass="act_shadow_dex_ee_right_hand" quat="0 1 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                  <inertial mass="3" pos="0 0 0.09" diaginertia="0.0138 0.0138 0.00744" />
+                  <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_mounting_plate" material="act_shadow_dex_ee_metallic" />
+                  
+                  <geom class="act_shadow_dex_ee_plastic_visual" type="cylinder" size="0.0675 0.001" pos="0 0 -0.003" material="act_shadow_dex_ee_metallic" />
+                  <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_forearm_0" material="act_shadow_dex_ee_gray" />
+                  <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_forearm_1" />
+                  <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_forearm_collision" />
+                  <geom class="act_shadow_dex_ee_plastic_collision" size="0.035 0.035 0.035" pos="0.01 0.0 0.181" quat="0.380188 0.924909 0 0" type="box" />
+                  <body name="act_shadow_dex_ee_rh_wrist" pos="0.01 0 0.21301" quat="1 0 0 1">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                    <inertial mass="0.1" pos="0 0 0.029" quat="0.5 0.5 0.5 0.5" diaginertia="6.4e-05 4.38e-05 3.5e-05" />
+                    <joint class="act_shadow_dex_ee_wrist_y" name="act_shadow_dex_ee_rh_WRJ2" />
+                    <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_wrist" material="act_shadow_dex_ee_metallic" />
+                    <geom size="0.0135 0.015" quat="0.499998 0.5 0.5 -0.500002" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                    <geom size="0.011 0.005" pos="-0.026 0 0.034" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                    <geom size="0.011 0.005" pos="0.031 0 0.034" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                    <geom size="0.0135 0.009 0.005" pos="-0.021 0 0.011" quat="0.923879 0 0.382684 0" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                    <geom size="0.0135 0.009 0.005" pos="0.026 0 0.01" quat="0.923879 0 -0.382684 0" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                    <body name="act_shadow_dex_ee_rh_palm" pos="0 0 0.034">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                      <inertial mass="0.3" pos="0 0 0.035" quat="1 0 0 1" diaginertia="0.0005287 0.0003581 0.000191" />
+                      <joint class="act_shadow_dex_ee_wrist_x" name="act_shadow_dex_ee_rh_WRJ1" />
+                      <site name="act_shadow_dex_ee_grasp_site" pos="0 -.035 0.09" group="4" />
+                      <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_palm" />
+                      <geom size="0.031 0.0035 0.049" pos="0.011 0.0085 0.038" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.018 0.0085 0.049" pos="-0.002 -0.0035 0.038" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.013 0.0085 0.005" pos="0.029 -0.0035 0.082" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.013 0.007 0.009" pos="0.0265 -0.001 0.07" quat="0.987241 0.0990545 0.0124467 0.124052" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.0105 0.0135 0.012" pos="0.0315 -0.0085 0.001" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.011 0.0025 0.015" pos="0.0125 -0.015 0.004" quat="0.971338 0 0 -0.237703" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.009 0.012 0.002" pos="0.011 0 0.089" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <geom size="0.01 0.012 0.02" pos="-0.03 0 0.009" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                      <body name="act_shadow_dex_ee_rh_ffknuckle" pos="0.033 0 0.095">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+                        <joint name="act_shadow_dex_ee_rh_FFJ4" class="act_shadow_dex_ee_knuckle" />
+                        <geom pos="0 0 0.0005" class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_knuckle" material="act_shadow_dex_ee_metallic" />
+                        <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                        <body name="act_shadow_dex_ee_rh_ffproximal">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                          <joint name="act_shadow_dex_ee_rh_FFJ3" class="act_shadow_dex_ee_proximal" />
+                          <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_proximal" />
+                          <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                          <body name="act_shadow_dex_ee_rh_ffmiddle" pos="0 0 0.045">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                            <joint name="act_shadow_dex_ee_rh_FFJ2" class="act_shadow_dex_ee_middle_distal" />
+                            <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_middle" />
+                            <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                            <body name="act_shadow_dex_ee_rh_ffdistal" pos="0 0 0.025">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                              <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                              <joint name="act_shadow_dex_ee_rh_FFJ1" class="act_shadow_dex_ee_middle_distal" />
+                              <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_distal_pst" />
+                              <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_f_distal_pst" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="act_shadow_dex_ee_rh_mfknuckle" pos="0.011 0 0.099">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+                        <joint name="act_shadow_dex_ee_rh_MFJ4" class="act_shadow_dex_ee_knuckle" />
+                        <geom pos="0 0 0.0005" class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_knuckle" material="act_shadow_dex_ee_metallic" />
+                        <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                        <body name="act_shadow_dex_ee_rh_mfproximal">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                          <joint name="act_shadow_dex_ee_rh_MFJ3" class="act_shadow_dex_ee_proximal" />
+                          <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_proximal" />
+                          <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                          <body name="act_shadow_dex_ee_rh_mfmiddle" pos="0 0 0.045">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                            <joint name="act_shadow_dex_ee_rh_MFJ2" class="act_shadow_dex_ee_middle_distal" />
+                            <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_middle" />
+                            <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                            <body name="act_shadow_dex_ee_rh_mfdistal" pos="0 0 0.025">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                              <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                              <joint name="act_shadow_dex_ee_rh_MFJ1" class="act_shadow_dex_ee_middle_distal" />
+                              <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_distal_pst" />
+                              <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_f_distal_pst" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="act_shadow_dex_ee_rh_rfknuckle" pos="-0.011 0 0.095">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+                        <joint name="act_shadow_dex_ee_rh_RFJ4" class="act_shadow_dex_ee_knuckle" axis="0 1 0" />
+                        <geom pos="0 0 0.0005" class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_knuckle" material="act_shadow_dex_ee_metallic" />
+                        <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                        <body name="act_shadow_dex_ee_rh_rfproximal">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                          <joint name="act_shadow_dex_ee_rh_RFJ3" class="act_shadow_dex_ee_proximal" />
+                          <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_proximal" />
+                          <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                          <body name="act_shadow_dex_ee_rh_rfmiddle" pos="0 0 0.045">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                            <joint name="act_shadow_dex_ee_rh_RFJ2" class="act_shadow_dex_ee_middle_distal" />
+                            <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_middle" />
+                            <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                            <body name="act_shadow_dex_ee_rh_rfdistal" pos="0 0 0.025">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                              <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                              <joint name="act_shadow_dex_ee_rh_RFJ1" class="act_shadow_dex_ee_middle_distal" />
+                              <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_distal_pst" />
+                              <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_f_distal_pst" />
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="act_shadow_dex_ee_rh_lfmetacarpal" pos="-0.033 0 0.02071">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <inertial mass="0.03" pos="0 0 0.04" quat="1 0 0 1" diaginertia="1.638e-05 1.45e-05 4.272e-06" />
+                        <joint name="act_shadow_dex_ee_rh_LFJ5" class="act_shadow_dex_ee_metacarpal" />
+                        <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_lf_metacarpal" />
+                        <geom size="0.011 0.012 0.025" pos="0.002 0 0.033" type="box" class="act_shadow_dex_ee_plastic_collision" />
+                        <body name="act_shadow_dex_ee_rh_lfknuckle" pos="0 0 0.06579">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <inertial mass="0.008" pos="0 0 0" quat="0.5 0.5 -0.5 0.5" diaginertia="3.2e-07 2.6e-07 2.6e-07" />
+                          <joint name="act_shadow_dex_ee_rh_LFJ4" class="act_shadow_dex_ee_knuckle" axis="0 1 0" />
+                          <geom pos="0 0 0.0005" class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_knuckle" material="act_shadow_dex_ee_metallic" />
+                          <geom size="0.009 0.009" quat="1 0 1 0" type="cylinder" class="act_shadow_dex_ee_plastic_collision" />
+                          <body name="act_shadow_dex_ee_rh_lfproximal">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <inertial mass="0.03" pos="0 0 0.0225" quat="1 0 0 1" diaginertia="1e-05 9.8e-06 1.8e-06" />
+                            <joint name="act_shadow_dex_ee_rh_LFJ3" class="act_shadow_dex_ee_proximal" />
+                            <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_proximal" />
+                            <geom size="0.009 0.02" pos="0 0 0.025" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                            <body name="act_shadow_dex_ee_rh_lfmiddle" pos="0 0 0.045">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                              <inertial mass="0.017" pos="0 0 0.0125" quat="1 0 0 1" diaginertia="2.7e-06 2.6e-06 8.7e-07" />
+                              <joint name="act_shadow_dex_ee_rh_LFJ2" class="act_shadow_dex_ee_middle_distal" />
+                              <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_middle" />
+                              <geom size="0.009 0.0125" pos="0 0 0.0125" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                              <body name="act_shadow_dex_ee_rh_lfdistal" pos="0 0 0.025">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                                <inertial mass="0.013" pos="0 0 0.0130769" quat="1 0 0 1" diaginertia="1.28092e-06 1.12092e-06 5.3e-07" />
+                                <joint name="act_shadow_dex_ee_rh_LFJ1" class="act_shadow_dex_ee_middle_distal" />
+                                <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_f_distal_pst" />
+                                <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_f_distal_pst" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                      <body name="act_shadow_dex_ee_rh_thbase" pos="0.034 -0.00858 0.029" quat="0.92388 0 0.382683 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <inertial mass="0.01" pos="0 0 0" diaginertia="1.6e-07 1.6e-07 1.6e-07" />
+                        <joint name="act_shadow_dex_ee_rh_THJ5" class="act_shadow_dex_ee_thbase" />
+                        <geom class="act_shadow_dex_ee_plastic_collision" size="0.013" />
+                        <body name="act_shadow_dex_ee_rh_thproximal">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <inertial mass="0.04" pos="0 0 0.019" diaginertia="1.36e-05 1.36e-05 3.13e-06" />
+                          <joint name="act_shadow_dex_ee_rh_THJ4" class="act_shadow_dex_ee_thproximal" />
+                          <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_th_proximal" />
+                          <geom class="act_shadow_dex_ee_plastic_collision" size="0.0105 0.009" pos="0 0 0.02" type="capsule" />
+                          <body name="act_shadow_dex_ee_rh_thhub" pos="0 0 0.038">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <inertial mass="0.005" pos="0 0 0" diaginertia="1e-06 1e-06 3e-07" />
+                            <joint name="act_shadow_dex_ee_rh_THJ3" class="act_shadow_dex_ee_thhub" />
+                            <geom size="0.011" class="act_shadow_dex_ee_plastic_collision" />
+                            <body name="act_shadow_dex_ee_rh_thmiddle">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                              <inertial mass="0.02" pos="0 0 0.016" diaginertia="5.1e-06 5.1e-06 1.21e-06" />
+                              <joint name="act_shadow_dex_ee_rh_THJ2" class="act_shadow_dex_ee_thmiddle" />
+                              <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_th_middle" />
+                              <geom size="0.009 0.009" pos="0 0 0.012" type="capsule" class="act_shadow_dex_ee_plastic_collision" />
+                              <geom size="0.01" pos="0 0 0.03" class="act_shadow_dex_ee_plastic_collision" />
+                              <body name="act_shadow_dex_ee_rh_thdistal" pos="0 0 0.032" quat="1 0 0 -1">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                                <inertial mass="0.017" pos="0 0 0.0145588" quat="1 0 0 1" diaginertia="2.37794e-06 2.27794e-06 1e-06" />
+                                <joint name="act_shadow_dex_ee_rh_THJ1" class="act_shadow_dex_ee_thdistal" />
+                                <geom class="act_shadow_dex_ee_plastic_visual" mesh="act_shadow_dex_ee_th_distal_pst" />
+                                <geom class="act_shadow_dex_ee_plastic_collision" type="mesh" mesh="act_shadow_dex_ee_th_distal_pst" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  </mujoco>

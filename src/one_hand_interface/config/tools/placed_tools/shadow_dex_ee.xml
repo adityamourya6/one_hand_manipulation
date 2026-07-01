@@ -105,7 +105,7 @@
     </asset>
 
   <worldbody>
-    <body pos="-0.675 0.4 0.13240000000000002" quat="0 0 0 1" name="tool_physical_shadow_dex_ee" childclass="shadow_dex_right_hand">
+    <body pos="-0.675 0.4 0.1030000000000002" quat="0 0 0 1" name="tool_physical_shadow_dex_ee" childclass="shadow_dex_right_hand">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
 <geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>

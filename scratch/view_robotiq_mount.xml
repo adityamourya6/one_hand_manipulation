@@ -1,0 +1,13 @@
+<mujoco>
+  <asset>
+    <mesh name="base_mount" file="../src/mujoco_menagerie/robotiq_2f85/assets/base_mount.stl" scale="0.001 0.001 0.001"/>
+    <material name="black" rgba="0.149 0.149 0.149 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1"/>
+    <!-- We leave it at origin, unrotated, to see its native orientation -->
+    <body name="base_mount" pos="0 0 0">
+      <geom type="mesh" mesh="base_mount" material="black"/>
+    </body>
+  </worldbody>
+</mujoco>

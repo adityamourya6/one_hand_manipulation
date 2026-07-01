@@ -42,7 +42,7 @@
     <mesh name="franka_finger_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/finger_1.obj"/>
     
     <!-- Custom Composite Male Adapter -->
-    <mesh name="franka_adapter_male" file="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
+    <!-- franka_adapter_male mesh removed, defined in adapter_assets.xml -->
   </asset>
 
   <worldbody>

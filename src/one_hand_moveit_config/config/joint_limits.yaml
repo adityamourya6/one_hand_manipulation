@@ -1,4 +1,6 @@
 joint_limits:
+  default_velocity_scaling_factor: 1.0
+  default_acceleration_scaling_factor: 1.0
   fer_joint1:
     has_velocity_limits: true
     max_velocity: 2.175

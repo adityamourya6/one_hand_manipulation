@@ -1,96 +1,57 @@
-# Post-Mortem: MuJoCo ROS 2 Control Crashing Issue
+# MuJoCo Crash Postmortem
 
-## The Problem
-When attempting to launch the simulation using `ros2 launch one_hand_interface sim.launch.py`, the MuJoCo viewer would either:
-1. Crash with a `glDeleteRenderbuffers` OpenGL segmentation fault.
-2. Flash open for a split second and instantly auto-close with a C++ `std::bad_alloc` string memory corruption error.
+## Overview
+This document summarizes the root causes behind the repeated `mujoco_ros2_control` segmentation faults (`exit code -11`) experienced when launching the simulation and the steps taken to permanently resolve them.
 
-## The Root Causes
-
-### 1. The NVIDIA / OpenGL Bug (`glDeleteRenderbuffers`)
-The default, pre-compiled binary version of `mujoco_ros2_control` (installed via `apt` in `/opt/ros/jazzy`) contains a known conflict with hybrid NVIDIA graphics pipelines on Linux. When the system attempts to offload rendering or manage the GLFW OpenGL context, the pre-compiled binary fails to handle the context switch properly and crashes the entire ROS 2 node. 
-
-### 2. The ABI Mismatch Bug (`std::bad_alloc` / Auto-closing)
-To bypass the NVIDIA bug, the repository was originally set up to compile `mujoco_ros2_control` directly from its raw C++ source code. However, during a workspace cleanup, the `build/` and `install/` directories were deleted. 
-
-When the workspace was recompiled using a standard `colcon build`, the `mujoco_ros2_control` package was compiled without specific optimization flags. Because the rest of the ROS 2 Jazzy system is compiled in `Release` mode, compiling our local package in `Debug` mode created an **ABI (Application Binary Interface) mismatch**. This caused the C++ `std::string` memory allocator to corrupt the heap during initialization, instantly crashing the physics engine before the window could even be drawn.
-
-## How We Overcame It
-
-To achieve a perfectly stable, crash-free simulation window, we had to combine two specific fixes:
-
-1. **Clean Slate:** We wiped the corrupted binaries by deleting the `build/` and `install/` directories entirely.
-2. **Targeted Release Build:** We executed a highly-targeted `colcon build` command that accomplished three things:
-   - Built only the necessary packages (skipping broken hardware packages like `franka_gripper` that were missing system dependencies).
-   - Passed the `-DCMAKE_BUILD_TYPE=Release` flag to ensure our local C++ compiler perfectly matched the memory allocator ABI used by the core ROS 2 system.
-   - Passed the `--allow-overriding mujoco_ros2_control` flag to explicitly tell ROS 2 to ignore the buggy NVIDIA-incompatible binary in `/opt/ros/jazzy` and use our locally compiled, optimized version instead.
-
-### The Winning Command
-```bash
-rm -rf build/ install/ && \
-colcon build \
-  --cmake-args -DCMAKE_BUILD_TYPE=Release \
-  --packages-select franka_description mujoco_ros2_control mujoco_ros2_control_plugins one_hand_interface \
-  --allow-overriding mujoco_ros2_control mujoco_ros2_control_plugins
+## Symptoms
+When executing `ros2 launch one_hand_interface sim.launch.py`, the `mujoco_node` consistently crashed during initialization. The crash occurred specifically when the `MujocoSystemInterface` hardware plugin attempted to register MuJoCo actuators, resulting in the following fatal log output:
 ```
+[MujocoSystemInterface]: Tendon actuator '<actuator_name>' has no matching joint. Tendon actuators must be named the same as a joint that they will control.
+[MujocoSystemInterface]: Failed to register MuJoCo actuators, exiting...
+```
+This failure cascaded into a segmentation fault inside the `controller_manager` as it failed to initialize the `MujocoSystem` hardware component.
 
-By ensuring the local package was built with strict `Release` optimizations, we successfully bypassed both the OpenGL driver conflict and the C++ memory corruption, restoring the simulation to perfect working order!
+## Root Cause Analysis
+The crash was caused by a strict name-matching requirement in the `mujoco_ros2_control` hardware interface regarding **tendon actuators**.
 
-## Phase 1.5/2 Issues: The Rich Environment Crash
-When attempting to load the `robosuite` high-fidelity rich environment, MuJoCo exhibited the exact same `glDeleteRenderbuffers` crash. However, the root causes were entirely different XML parser bugs:
+1. **Global Actuator Registration:** When `MujocoSystemInterface` initializes, it iterates over *every single actuator* present in the compiled MuJoCo model, regardless of whether that actuator is exposed via URDF `ros2_control` tags.
+2. **Tendon Actuator Logic:** If an actuator operates on a `mjTRN_TENDON` (tendon transmission), the `MujocoSystemInterface` attempts to map it to a "virtual joint" in ROS 2 Control.
+3. **The Name Mismatch:** To perform this mapping, the C++ code explicitly queries the MuJoCo model for a **joint** whose name is identical to the **tendon actuator's name**. 
+   - *Example from the code:* `int joint_id = mj_name2id(simulation_->model(), mjOBJ_JOINT, act_name);`
+4. **The Fault:** Several of our tool XML configurations (`shadow_dex_ee.xml`, `franka_hand.xml`, and `robotiq_2f85.xml`) define actuators that act on tendons. However, the actuators were given arbitrary names (e.g., `franka_actuator8`, `fingers_actuator`, `rh_A_FFJ0`) that **did not match any joint** in the model. 
+5. **The Crash:** 3. For any subsequent tool integration, we MUST strictly verify that tendon actuator names map 1:1 with `joint_name`. Any mismatch will cause the C++ plugin to return false and fail gracefully, but the upper-level controller_manager might still segfault if it doesn't handle the hardware failure correctly.
 
-### 1. XML Schema Violation (Duplicate Assets & Invalid Scope)
-The `robosuite` objects (`prefixed.xml`) were mistakenly included *inside* the `<worldbody>` tag of the main `kitchen_scene.xml`. In MuJoCo, object files contain `<asset>` declarations (textures, materials), which **must** be declared globally at the root `<mujoco>` level. Additionally, the new `robosuite_assets/table_arena.xml` and the old `kitchen_scene.xml` both defined a material named `table_mat`, violating MuJoCo's strict unique-name requirement.
+---
 
-**Fix:** Cleaned up the legacy assets from `kitchen_scene.xml` and moved all `<include>` tags for high-fidelity objects out of the `<worldbody>` and into the global scope.
+## 2. Over-Saturation (Bloom) Bug
 
-### 2. The 128-Character File Path Truncation Bug
-The most insidious crash was caused by the deeply nested Google Scanned Object folders (e.g., `Brisk_Iced_Tea_Lemon_12_12_fl_oz_355_ml_cans_144_fl_oz_426_lt`). 
-Because the URDF was explicitly resolving the absolute system path (`/home/mourya/one_hand_ws/install/...`) to pass into `mujoco_ros2_control`, the total filepath lengths exceeded 150+ characters. 
-MuJoCo's internal path parser has a hardcoded legacy limit of 128 characters. It silently truncated the string mid-word (e.g., `/home/mourya/one_hand_ws/instal`), resulting in an "Unrecognized File" error which immediately threw the OpenGL crash.
-
-**Fix:** 
-1. Renamed all object folders to their shortest descriptive names (e.g., `brisk_tea`, `frypan`).
-2. Updated the URDF to use a **relative path** (`src/one_hand_interface/config/...`) instead of the absolute `install` path, ensuring all paths remain well under 100 characters.
-
-## Phase 1.5/2 Issues: Object Importing Crashes
-When importing the standard `robosuite` objects (cereal, milk, bread) directly into the `kitchen_scene.xml`, the simulation crashed with three distinct new parsing errors:
-
-### 1. Duplicate Site Names
-Because all the `robosuite` objects contained identical site tags (e.g., `name="bottom_site"` and `name="top_site"`) intended for tracking, including multiple objects in the same global namespace caused a duplicate name collision.
-**Fix:** Removed the unnecessary `site` tags from the XML configurations since they were not needed for basic rendering.
-
-### 2. mjMINVAL Mass and Inertia Error
-MuJoCo logged the error: `Error: mass and inertia of moving bodies must be larger than mjMINVAL`. The `robosuite` objects relied strictly on `density` tags instead of explicitly defining mass, and since we turned them into physics-enabled objects, MuJoCo calculated their dynamic mass to be 0, causing physics solver failures.
-**Fix:** Explicitly defined `<inertial mass="..." pos="0 0 0" diaginertia="0.001 0.001 0.001"/>` for all three imported objects.
-
-### 3. Nested Freejoint Error
-MuJoCo logged the error: `Error: free joint can only be used on top level`. The `robosuite` object XMLs had their main body tag wrapped inside an extra unnamed `<body>` tag. A `<freejoint/>` mathematically defines an object's relationship to the root world coordinate system and cannot be buried inside sub-bodies.
-**Fix:** Stripped out the wrapper `<body>` tags so that the object body and its freejoint became direct descendants of the `<worldbody>`.
-
-## Crash: Verification Heavy Box Missing Explicit Inertia
-**Date:** 2026-06-21  
-**Trigger:** Added a `<freejoint/>` body (`heavy_collision_test`) for collision verification testing without explicit inertia.
+### The Problem
+The simulation environment appeared completely bloated with saturation/bloom (washed out white). 
 
 ### Root Cause
-MuJoCo requires that all **moving bodies** (bodies with joints, including freejoints) have valid mass and inertia values greater than `mjMINVAL` (~1e-14). When only `mass` is set inside a `<geom>` tag (not inside `<inertial>`), MuJoCo cannot auto-compute the inertia tensor for a `freejoint` body and throws:
-
-```
-Error: mass and inertia of moving bodies must be larger than mjMINVAL
-failed to load the model
-```
-
-The process then exits with signal `-11` (SIGSEGV) as the controller manager tries to access a null physics world pointer.
-
-### Fix
-Moved mass declaration out of the `<geom>` and added an explicit `<inertial>` tag:
+The `shadow_dexee.xml` (3-finger hand) files included a global `<visual>` configuration inside them:
 ```xml
-<body name="heavy_collision_test" pos="-0.25 0.0 1.5">
-    <freejoint/>
-    <inertial mass="10.0" pos="0 0 0" diaginertia="0.1 0.1 0.1"/>
-    <geom type="box" size="0.15 0.15 0.15" rgba="0.9 0.1 0.1 1" contype="1" conaffinity="1"/>
-</body>
+<headlight ambient="1 1 1" diffuse="1 1 1" specular="1 1 1"/>
 ```
+In MuJoCo, headlights are attached to the camera. Setting the ambient light to maximum (`1 1 1`) blasts maximum white light onto every surface in the scene, completely washing out the colors and causing severe over-exposure. Global lighting settings should only be defined once in the main scene (`kitchen_scene.xml`), not inside individual tool XML files.
 
-### Key Rule
-**Always** pair `<freejoint/>` with an explicit `<inertial>` tag. Never rely on geom-level mass for dynamically simulated bodies.
+### The Fix
+We removed the `<headlight>` and any global `<visual>` tags from all versions of `shadow_dexee.xml` (`tools/`, `active_tools/`, and `final_spooled_tools/`), returning the environment lighting back to normal.
+
+## Resolution
+To fix this, the tendon actuators in all relevant tool XML configurations had to be renamed to match the exact name of one of the joints they functionally control (or a virtual joint).
+
+**Changes made:**
+1. **Robotiq 2F-85 (`robotiq_2f85.xml`)**
+   - Renamed tendon actuator from `fingers_actuator` to `right_driver_joint`.
+2. **Franka Hand (`franka_hand.xml`)**
+   - Renamed tendon actuator from `franka_actuator8` to `finger_joint1`.
+3. **Shadow Dexterous Hand (`shadow_dex_ee.xml`)**
+   - Renamed tendon actuator `rh_A_FFJ0` to `rh_FFJ2`
+   - Renamed tendon actuator `rh_A_MFJ0` to `rh_MFJ2`
+   - Renamed tendon actuator `rh_A_RFJ0` to `rh_RFJ2`
+   - Renamed tendon actuator `rh_A_LFJ0` to `rh_LFJ2`
+
+*Note: Scripts were written and executed (`fix_robotiq_actuator.py`, `fix_franka_actuator.py`, `fix_shadow_actuators.py`) to apply these replacements across all nested directories (`tools`, `tools/clean_tools`, `tools/placed_tools`, `tools/final_spooled_tools`).*
+
+After making these XML modifications, running `colcon build` to propagate the changes to the `install` workspace resolved the crash entirely. The `controller_manager` now successfully loads all `fer_arm` and `joint_state_broadcaster` controllers without segfaults.

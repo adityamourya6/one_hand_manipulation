@@ -69,11 +69,7 @@ def launch_setup(context, *args, **kwargs):
     )
 
     # Controller spawners
-    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller", "fer_gripper_controller"]
-    
-    # Do not spawn the gripper controller if we are running the bare adapter test
-    if adapter_test.lower() in ("true", "1", "yes"):
-        controllers_to_spawn.remove("fer_gripper_controller")
+    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller"]
         
     for controller in controllers_to_spawn:
         nodes.append(

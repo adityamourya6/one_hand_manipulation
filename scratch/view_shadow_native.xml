@@ -1,0 +1,149 @@
+<mujoco model="right_shadow_hand">
+  <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/adapter_assets.xml" />
+
+  <option cone="elliptic" impratio="10" />
+
+  <default>
+    <default class="right_hand">
+      <mesh scale="0.001 0.001 0.001" />
+      <joint axis="1 0 0" damping="0.05" armature="0.0002" frictionloss="0.01" />
+      <position forcerange="-1 1" />
+
+      <default class="wrist">
+        <joint damping="0.5" />
+        <default class="wrist_y">
+          <joint axis="0 1 0" range="-0.523599 0.174533" />
+          <position kp="10" ctrlrange="-0.523599 0.174533" forcerange="-10 10" />
+        </default>
+        <default class="wrist_x">
+          <joint range="-0.698132 0.488692" />
+          <position kp="8" ctrlrange="-0.698132 0.488692" forcerange="-5 5" />
+        </default>
+      </default>
+
+      <default class="thumb">
+        <default class="thbase">
+          <joint axis="0 0 -1" range="-1.0472 1.0472" />
+          <position kp="0.4" ctrlrange="-1.0472 1.0472" forcerange="-3 3" />
+        </default>
+        <default class="thproximal">
+          <joint range="0 1.22173" />
+          <position ctrlrange="0 1.22173" forcerange="-2 2" />
+        </default>
+        <default class="thhub">
+          <joint range="-0.20944 0.20944" />
+          <position kp="0.5" ctrlrange="-0.20944 0.20944" />
+        </default>
+        <default class="thmiddle">
+          <joint axis="0 -1 0" range="-0.698132 0.698132" />
+          <position kp="1.5" ctrlrange="-0.698132 0.698132" />
+        </default>
+        <default class="thdistal">
+          <joint range="-0.261799 1.5708" />
+          <position ctrlrange="-0.261799 1.5708" />
+        </default>
+      </default>
+
+      <default class="metacarpal">
+        <joint axis="0.573576 0 0.819152" range="0 0.785398" />
+        <position ctrlrange="0 0.785398" />
+      </default>
+      <default class="knuckle">
+        <joint axis="0 -1 0" range="-0.349066 0.349066" />
+        <position ctrlrange="-0.349066 0.349066" />
+      </default>
+      <default class="proximal">
+        <joint range="-0.261799 1.5708" />
+        <position ctrlrange="-0.261799 1.5708" />
+      </default>
+      <default class="middle_distal">
+        <joint range="0 1.5708" />
+        <position kp="0.5" ctrlrange="0 3.1415" />
+      </default>
+
+      <default class="plastic">
+        <geom solimp="0.5 0.99 0.0001" solref="0.005 1" />
+        <default class="plastic_visual">
+          <geom type="mesh" material="black" contype="0" conaffinity="0" group="2" />
+        </default>
+        <default class="plastic_collision">
+          <geom group="3" />
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="franka_white" rgba="1 1 1 1" />
+    <material name="franka_off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material name="franka_black" rgba="0.25 0.25 0.25 1" />
+    <mesh name="franka_hand_c" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand.stl" />
+    <mesh name="franka_hand_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj" />
+    <mesh name="franka_hand_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_1.obj" />
+    <mesh name="franka_hand_2" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_2.obj" />
+    <mesh name="franka_hand_3" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj" />
+    <mesh name="franka_hand_4" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_4.obj" />
+    <material name="black" specular="0.5" shininess="0.25" rgba="0.16355 0.16355 0.16355 1" />
+    <material name="gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1" />
+    <material name="metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1" />
+
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_0.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_1.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_collision.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/wrist.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/palm.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_knuckle.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_proximal.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_middle.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/f_distal_pst.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/lf_metacarpal.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_proximal.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_middle.obj" />
+    <mesh class="right_hand" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/th_distal_pst.obj" />
+    </asset>
+
+  <worldbody>
+    <body name="tool_physical_shadow_dex_ee" pos="-0.59 -0.4 0.533" quat="0.9238795 0 0 0.3826834" childclass="right_hand">
+      <freejoint />
+      <inertial mass="2.5" pos="0 0 -0.12" diaginertia="0.02 0.02 0.01" />
+
+      
+      <body name="shadow_dex_ee_adapter_top" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+        <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+        
+        
+        
+        <body name="adapter_male_base" pos="0 0 0">
+            <geom type="mesh" mesh="franka_adapter_male" material="franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="franka_black" contype="0" conaffinity="0" group="2" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="franka_black" contype="0" conaffinity="0" group="2" />
+        </body>
+        
+        
+        
+        <geom type="cylinder" size="0.043" fromto="0 0 -0.06  0 0 -0.055" material="franka_white" contype="0" conaffinity="0" group="2" />
+        
+        
+        <geom type="cylinder" size="0.044" fromto="0 0 -0.06 0 0 0" group="3" contype="1" conaffinity="1" rgba="0 0 0 0" />
+        <body name="shadow_dex_ee_spool" pos="0 0 -0.06">
+          <geom type="box" size="0.04 0.04  0.005" pos="0 0  0.01" rgba="0.70 0.70 0.70 1" contype="1" conaffinity="1" />
+          <geom type="box" size="0.04 0.025 0.008" pos="0 0  0" rgba="0.25 0.25 0.25 1" contype="1" conaffinity="1" />
+          <geom type="box" size="0.04 0.04  0.005" pos="0 0 -0.01" rgba="0.70 0.70 0.70 1" contype="1" conaffinity="1" />
+
+          
+          <body name="shadow_dex_ee_tool_connector" pos="0 0 -0.025">
+            <body name="rh_forearm" childclass="right_hand" quat="0 1 0 1">
+                  <inertial mass="3" pos="0 0 0.09" diaginertia="0.0138 0.0138 0.00744" />
+                  <geom class="plastic_visual" mesh="forearm_0" material="gray" />
+                  <geom class="plastic_visual" mesh="forearm_1" />
+                  <geom class="plastic_collision" type="mesh" mesh="forearm_collision" />
+                  <geom class="plastic_collision" size="0.035 0.035 0.035" pos="0.01 0.0 0.181" quat="0.380188 0.924909 0 0" type="box" />
+                  </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  </mujoco>

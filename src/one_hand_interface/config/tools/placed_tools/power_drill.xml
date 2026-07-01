@@ -16,7 +16,7 @@
     </asset>
 
   <worldbody>
-    <body pos="-0.675 -0.45 0.5324" quat="1 0 0 0" name="tool_physical_power_drill">
+    <body pos="-0.675 -0.45 0.503" quat="1 0 0 0" name="tool_physical_power_drill">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
 <geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>

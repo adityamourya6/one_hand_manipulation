@@ -1,5 +1,5 @@
 <mujocoinclude>
-    <compiler inertiafromgeom="auto" inertiagrouprange="4 4" angle="radian"/>
+    
 
     <asset>
         <texture name="T_wall_marble" type="cube" height="1" width="1" file="../textures/marble1.png"/>

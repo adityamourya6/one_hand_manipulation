@@ -1,0 +1,16 @@
+<mujoco>
+  <asset>
+    <mesh name="mounting_plate" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/mounting_plate.obj"/>
+    <mesh name="franka_adapter_male" file="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
+  </asset>
+  <worldbody>
+    <body name="top" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+      <body name="adapter" pos="0 0 0">
+        <geom type="mesh" mesh="franka_adapter_male" rgba="0 0 0 1"/>
+      </body>
+      <body name="forearm" pos="0 0 0.002" quat="0 1 0 1">
+        <geom type="mesh" mesh="mounting_plate" rgba="1 1 1 1"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

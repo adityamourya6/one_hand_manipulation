@@ -1,0 +1,10 @@
+<mujoco>
+  <asset>
+    <mesh name="mounting_plate" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/mounting_plate.obj"/>
+    <mesh name="forearm_0" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_0.obj"/>
+  </asset>
+  <worldbody>
+    <geom type="mesh" mesh="mounting_plate" rgba="1 0 0 1"/>
+    <geom type="mesh" mesh="forearm_0" rgba="0 1 0 1" pos="0 0 0.1"/>
+  </worldbody>
+</mujoco>

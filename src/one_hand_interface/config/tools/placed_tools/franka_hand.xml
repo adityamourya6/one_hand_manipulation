@@ -50,7 +50,7 @@
          TOP:    robot arm connects to Franka palm flange (at body origin of adapter_top)
          MIDDLE: slotted spool hangs on U-rack tines
          BOTTOM: Franka fingers (the actual end effector)                         -->
-    <body pos="-0.675 0.45 0.5324" quat="0 1 0 0" name="tool_physical_franka_hand">
+    <body pos="-0.675 0.45 0.503" quat="0 1 0 0" name="tool_physical_franka_hand">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
 <geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
       <freejoint/>

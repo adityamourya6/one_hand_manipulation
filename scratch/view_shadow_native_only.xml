@@ -1,0 +1,17 @@
+<mujoco model="shadow_native_only">
+  <compiler angle="radian"/>
+  <asset>
+    <material name="gray" specular="0.0" shininess="0.25" rgba="0.80848 0.80848 0.80848 1"/>
+    <material name="metallic" specular="0" shininess="0.25" rgba="0.9 0.9 0.9 1"/>
+    <mesh name="mounting_plate" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/mounting_plate.obj"/>
+    <mesh name="forearm_0" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_0.obj"/>
+    <mesh name="forearm_1" scale="0.001 0.001 0.001" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/shadow_hand/assets/forearm_1.obj"/>
+  </asset>
+  <worldbody>
+    <body name="native_assembly" pos="0 0 0">
+      <geom type="mesh" mesh="mounting_plate" material="metallic"/>
+      <geom type="mesh" mesh="forearm_0" material="gray"/>
+      <geom type="mesh" mesh="forearm_1" rgba="0.2 0.2 0.2 1"/>
+    </body>
+  </worldbody>
+</mujoco>

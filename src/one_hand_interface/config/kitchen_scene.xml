@@ -1,115 +1,92 @@
 <mujoco model="kitchen_scene">
-    <include file="panda.xml"/>
+    <include file="panda.xml" />
 
-    <statistic center="0 0 0.5" extent="2"/>
+    <statistic center="0 0 0.5" extent="2" />
 
-    <compiler inertiagrouprange="0 5"/>
+    <compiler inertiagrouprange="0 5" />
     <visual>
-        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1"/>
-        <rgba haze="0.15 0.25 0.35 1"/>
-        <global azimuth="120" elevation="-20"/>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1" />
+        <rgba haze="0.15 0.25 0.35 1" />
+        <global azimuth="120" elevation="-20" />
     </visual>
 
-    <include file="k/kitchen.xml"/>
+    <include file="k/kitchen.xml" />
+    <include file="tools/adapter_assets.xml" />
 
     <asset>
-        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
-        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
-    
-        <material name="red_metal" rgba="0.8 0.1 0.1 1" metallic="1.0" roughness="0.5"/>
-
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+        <material name="wood_table" rgba="0.6 0.4 0.2 1" roughness="0.8" />
     </asset>
 
     <worldbody>
-        <!-- Natural Room Lighting Setup -->
-        <light name="main_ceiling_light" directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="0 0 3" dir="0 0 -1" castshadow="true"/>
-        <light name="fill_light_1" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="2 2 2" dir="-1 -1 -1" castshadow="false"/>
-        <light name="fill_light_2" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="-2 -2 2" dir="1 1 -1" castshadow="false"/>
+        
+        <light name="main_ceiling_light" directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="0 0 3" dir="0 0 -1" castshadow="true" />
+        <light name="fill_light_1" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="2 2 2" dir="-1 -1 -1" castshadow="false" />
+        <light name="fill_light_2" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="-2 -2 2" dir="1 1 -1" castshadow="false" />
 
-        <geom name="floor" pos="0 0 -0.85" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1"/>
-        <geom name="pedestal" pos="-0.25 0 -0.225" size="0.1 0.1 0.625" type="box" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1"/>
+        <geom name="floor" pos="0 0 -0.85" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1" />
+        <geom name="pedestal" pos="-0.25 0 -0.225" size="0.1 0.1 0.625" type="box" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1" />
     
-    <!-- The Dual-Tier Skeleton Rack -->
-    <body name="metal_rack_frame" pos="0 0 0">
-      <!-- ================= SKELETON RACK ================= -->
-<geom type="cylinder" size="0.02 0.8" pos="-0.85 -0.6 -0.05" material="black" contype="1" conaffinity="1"/>
-<geom type="cylinder" size="0.02 0.8" pos="-0.85 0.6 -0.05" material="black" contype="1" conaffinity="1"/>
-<geom type="cylinder" size="0.02 0.7" pos="-0.85 0 0.1" euler="1.570796 0 0" material="black" contype="1" conaffinity="1"/>
-<geom type="cylinder" size="0.02 0.7" pos="-0.85 0 0.5" euler="1.570796 0 0" material="black" contype="1" conaffinity="1"/>
-<!-- Slot for shadow_dexee.xml (Tier: bottom) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.583 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.583 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.21700000000000003 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.21700000000000003 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for allegro_hand.xml (Tier: bottom) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.1384 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.1384 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.1384 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.1384 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for shadow_dex_ee.xml (Tier: bottom) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.2262 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.2262 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.5738000000000001 0.08" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.5738000000000001 0.1" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for power_drill.xml (Tier: top) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.5736 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.5736 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.3264 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.3264 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for robotiq_2f85.xml (Tier: top) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.247 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.247 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 -0.05299999999999999 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 -0.05299999999999999 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for cobot_pump.xml (Tier: top) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.0716 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.0716 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.2284 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.2284 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<!-- Slot for franka_hand.xml (Tier: top) -->
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.325 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.325 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="box" size="0.10 0.01 0.01" pos="-0.75 0.575 0.48" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-<geom type="cylinder" size="0.005 0.03" pos="-0.675 0.575 0.5" material="red_metal" contype="1" conaffinity="1" solref="0.001 1" solimp="0.99 0.99 0.001"/>
-    </body>
+        
+        
+        <body name="clean_tools_table" pos="3.0 3.0 -0.375">
+            <geom type="box" size="0.2 0.8 0.475" material="wood_table" contype="1" conaffinity="1" />
+        </body>
 
     </worldbody>
-    <!-- High fidelity scanned objects -->
-    <include file="o/brisk_tea/prefixed.xml"/>
-    <include file="o/frypan/prefixed.xml"/>
-    <include file="o/donut/prefixed.xml"/>
-    <include file="o/coffee/prefixed.xml"/>
-    <include file="o/mug/prefixed.xml"/>
-    <include file="o/robosuite_objects/cereal.xml"/>
-    <include file="o/robosuite_objects/milk.xml"/>
-    <include file="o/robosuite_objects/bread.xml"/>
+    
+    
+    <include file="o/brisk_tea/prefixed.xml" />
+    <include file="o/frypan/prefixed.xml" />
+    <include file="o/donut/prefixed.xml" />
+    <include file="o/coffee/prefixed.xml" />
+    <include file="o/mug/prefixed.xml" />
+    <include file="o/robosuite_objects/cereal.xml" />
+    <include file="o/robosuite_objects/milk.xml" />
+    <include file="o/robosuite_objects/bread.xml" />
 
-
-    <!-- The 7 Dynamic Tools -->
-    <include file="tools/placed_tools/franka_hand.xml"/>
-    <include file="tools/placed_tools/allegro_hand.xml"/>
-    <include file="tools/placed_tools/shadow_dex_ee.xml"/>
-    <include file="tools/placed_tools/shadow_dexee.xml"/>
-    <include file="tools/placed_tools/power_drill.xml"/>
-    <include file="tools/placed_tools/cobot_pump.xml"/>
-    <include file="tools/placed_tools/robotiq_2f85.xml"/>
-
+    
+    <include file="tools/active_tools/franka_hand.xml" />
+    <include file="tools/active_tools/robotiq_2f85.xml" />
+    <include file="tools/active_tools/cobot_pump.xml" />
+    <include file="tools/active_tools/power_drill.xml" />
+    <include file="tools/active_tools/shadow_dexee.xml" />
+    <include file="tools/active_tools/allegro_hand.xml" />
+    <include file="tools/active_tools/shadow_dex_ee.xml" />
 
   <equality>
-    <weld name="tool_to_rack_shadow_dexee" body1="metal_rack_frame" body2="tool_physical_shadow_dexee" active="false"/>
-<weld name="robot_to_tool_shadow_dexee" body1="link7" body2="tool_physical_shadow_dexee" active="false"/>
-<weld name="tool_to_rack_allegro_hand" body1="metal_rack_frame" body2="tool_physical_allegro_hand" active="false"/>
-<weld name="robot_to_tool_allegro_hand" body1="link7" body2="tool_physical_allegro_hand" active="false"/>
-<weld name="tool_to_rack_shadow_dex_ee" body1="metal_rack_frame" body2="tool_physical_shadow_dex_ee" active="false"/>
-<weld name="robot_to_tool_shadow_dex_ee" body1="link7" body2="tool_physical_shadow_dex_ee" active="false"/>
-<weld name="tool_to_rack_power_drill" body1="metal_rack_frame" body2="tool_physical_power_drill" active="false"/>
-<weld name="robot_to_tool_power_drill" body1="link7" body2="tool_physical_power_drill" active="false"/>
-<weld name="tool_to_rack_robotiq_2f85" body1="metal_rack_frame" body2="tool_physical_robotiq_2f85" active="false"/>
-<weld name="robot_to_tool_robotiq_2f85" body1="link7" body2="tool_physical_robotiq_2f85" active="false"/>
-<weld name="tool_to_rack_cobot_pump" body1="metal_rack_frame" body2="tool_physical_cobot_pump" active="false"/>
-<weld name="robot_to_tool_cobot_pump" body1="link7" body2="tool_physical_cobot_pump" active="false"/>
-<weld name="tool_to_rack_franka_hand" body1="metal_rack_frame" body2="tool_physical_franka_hand" active="false"/>
-<weld name="robot_to_tool_franka_hand" body1="link7" body2="tool_physical_franka_hand" active="false"/>
+    
+    
+
+    
+    <weld name="tool_to_table_clean_franka_hand" body1="clean_tools_table" body2="act_franka_hand_tool_physical_franka_hand" active="true" />
+    <weld name="robot_to_tool_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_robotiq_2f85" body1="clean_tools_table" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" active="true" />
+    <weld name="robot_to_tool_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_cobot_pump" body1="clean_tools_table" body2="act_cobot_pump_tool_physical_cobot_pump" active="true" />
+    <weld name="robot_to_tool_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_power_drill" body1="clean_tools_table" body2="act_power_drill_tool_physical_power_drill" active="true" />
+    <weld name="robot_to_tool_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_shadow_dexee" body1="clean_tools_table" body2="act_shadow_dexee_tool_physical_shadow_dexee" active="true" />
+    <weld name="robot_to_tool_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_allegro_hand" body1="clean_tools_table" body2="act_allegro_hand_tool_physical_allegro_hand" active="true" />
+    <weld name="robot_to_tool_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 0 1 0 0" active="false" />
+
+    
+    <weld name="tool_to_table_clean_shadow_dex_ee" body1="clean_tools_table" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" active="true" />
+    <weld name="robot_to_tool_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 0 1 0 0" active="false" />
+
   </equality>
 
 </mujoco>

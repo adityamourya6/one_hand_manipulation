@@ -1,0 +1,46 @@
+<mujoco>
+  
+
+  <asset>
+
+    <material name="act_power_drill_franka_white" rgba="1 1 1 1" />
+    <material name="act_power_drill_franka_off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material name="act_power_drill_franka_black" rgba="0.25 0.25 0.25 1" />
+    <mesh name="act_power_drill_franka_hand_c" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand.stl" />
+    <mesh name="act_power_drill_franka_hand_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj" />
+    <mesh name="act_power_drill_franka_hand_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_1.obj" />
+    <mesh name="act_power_drill_franka_hand_2" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_2.obj" />
+    <mesh name="act_power_drill_franka_hand_3" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj" />
+    <mesh name="act_power_drill_franka_hand_4" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_4.obj" />
+    </asset>
+
+  <worldbody>
+    <body name="act_power_drill_tool_physical_power_drill" pos="3.0 3.0 0.15" quat="0.7071068 0.7071068 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+      <freejoint />
+      <inertial mass="2.0" pos="0 0 -0.1" diaginertia="0.02 0.02 0.01" />
+
+      
+      <body name="act_power_drill_custom_adapter" pos="0 0 0" quat="0 1 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+        <geom type="mesh" mesh="franka_adapter_male" material="act_power_drill_franka_black" contype="0" conaffinity="0" group="2" />
+        <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_power_drill_franka_black" contype="0" conaffinity="0" group="2" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_power_drill_franka_black" contype="0" conaffinity="0" group="2" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_power_drill_franka_black" contype="0" conaffinity="0" group="2" />
+      </body>
+
+      
+      
+      <geom type="cylinder" size="0.035 0.005" pos="0 0 -0.024" material="act_power_drill_franka_off_white" contype="1" conaffinity="1" />
+
+      
+      
+      <body name="act_power_drill_power_drill_tool_connector" pos="0 0 -0.029" euler="0 0 1.5708">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+        <geom type="box" size="0.03 0.08 0.04" pos="0 0 -0.04" rgba="0.1 0.5 0.8 1" contype="1" conaffinity="1" mass="1.5" />
+        <geom type="cylinder" size="0.02 0.06" pos="0 -0.08 -0.04" euler="1.57 0 0" rgba="0.8 0.8 0.8 1" contype="1" conaffinity="1" />
+      </body>
+    </body>
+  </worldbody>
+
+</mujoco>

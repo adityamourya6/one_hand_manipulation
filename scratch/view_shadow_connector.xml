@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="shadow_connector_view">
+  <asset>
+    <material name="franka_white"     rgba="1 1 1 1"/>
+    <material name="franka_off_white" rgba="0.901961 0.921569 0.929412 1"/>
+    <material name="franka_black"     rgba="0.25 0.25 0.25 1"/>
+    <mesh name="franka_adapter_male" file="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
+  </asset>
+  <worldbody>
+    <body name="tool_physical_shadow_dex_ee" pos="0 0 0" quat="0.9238795 0 0 0.3826834">
+      <!-- ROBOT SIDE: Franka palm base -->
+      <body name="shadow_dex_ee_adapter_top" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+        
+        <!-- VISUAL: Franka Hand Base (MALE slotted pattern) -->
+        <body name="adapter_male_base" pos="0 0 0">
+            <geom type="mesh" mesh="franka_adapter_male" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="franka_black" contype="0" conaffinity="0" group="2"/>
+        </body>
+        
+        <!-- VISUAL: White cylinder to connect flange to the spool -->
+        <!-- Flange meshes extend from 0 to -0.055. Spool is at -0.06. -->
+        <geom type="cylinder" size="0.043" fromto="0 0 -0.06  0 0 -0.055" material="franka_white" contype="0" conaffinity="0" group="2"/>
+        
+        <body name="shadow_dex_ee_spool" pos="0 0 -0.06">
+          <geom type="box" size="0.04 0.04  0.005" pos="0 0  0.01" rgba="0.70 0.70 0.70 1" contype="1" conaffinity="1"/>
+          <geom type="box" size="0.04 0.025 0.008" pos="0 0  0"    rgba="0.25 0.25 0.25 1" contype="1" conaffinity="1"/>
+          <geom type="box" size="0.04 0.04  0.005" pos="0 0 -0.01" rgba="0.70 0.70 0.70 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

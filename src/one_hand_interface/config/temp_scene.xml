@@ -1,0 +1,12 @@
+
+<mujoco>
+    <include file="panda.xml"/>
+    <include file="tools/adapter_assets.xml"/>
+    <include file="tools/active_tools/franka_hand.xml"/>
+    <include file="tools/active_tools/robotiq_2f85.xml"/>
+    <include file="tools/active_tools/cobot_pump.xml"/>
+    <include file="tools/active_tools/power_drill.xml"/>
+    <include file="tools/active_tools/shadow_dexee.xml"/>
+    <include file="tools/active_tools/allegro_hand.xml"/>
+    <include file="tools/active_tools/shadow_dex_ee.xml"/>
+</mujoco>
