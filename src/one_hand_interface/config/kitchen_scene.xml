@@ -31,7 +31,7 @@
         
         
         <body name="clean_tools_table" pos="3.0 3.0 -0.375">
-            <geom type="box" size="0.2 0.8 0.475" material="wood_table" contype="1" conaffinity="1" />
+            <geom type="box" size="0.2 0.8 0.475" material="wood_table" contype="0" conaffinity="0" />
         </body>
 
     </worldbody>

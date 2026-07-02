@@ -58,14 +58,12 @@
         
         
         
-        <body name="act_franka_hand_adapter_male_base" pos="0 0 0">
-        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
-            <geom type="mesh" mesh="franka_adapter_male" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" />
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" pos="0 0 0" quat="1 0 0 0" />
+            <geom type="mesh" mesh="franka_adapter_male" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" pos="0 0 0" quat="1 0 0 0" />
+            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" quat="1 0 0 0" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" quat="1 0 0 0" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_franka_hand_franka_black" contype="0" conaffinity="0" group="2" quat="1 0 0 0" />
         </body>
-      </body>
       
       
       <body name="act_franka_hand_franka_hand_fingers" pos="0 0 0.0" childclass="act_franka_hand_franka_hand">

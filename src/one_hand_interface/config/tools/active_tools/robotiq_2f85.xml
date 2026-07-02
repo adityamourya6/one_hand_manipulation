@@ -62,22 +62,11 @@
     </asset>
 
   <worldbody>
-    <body name="act_robotiq_2f85_tool_physical_robotiq_2f85" pos="3.0 2.53 0.15" quat="0.7071068 0.7071068 0 0" childclass="act_robotiq_2f85_2f85">
+    <body name="act_robotiq_2f85_tool_physical_robotiq_2f85" pos="3.0 2.53 0.15" quat="0 0 0.707107 0.707107" childclass="act_robotiq_2f85_2f85">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
       <freejoint />
       <inertial mass="2.0" pos="0 0 -0.1" diaginertia="0.01 0.01 0.005" />
 
-      
-      <body name="act_robotiq_2f85_custom_adapter" pos="0 0 0" quat="0 1 0 0">
-        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
-        <geom type="mesh" mesh="franka_adapter_male" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" />
-        <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" />
-        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" />
-        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" />
-      </body>
-
-      
-      
       
       <geom type="cylinder" size="0.04 0.005" pos="0 0 -0.024" material="act_robotiq_2f85_robotiq_gray" contype="1" conaffinity="1" />
 
@@ -176,6 +165,11 @@
               </body>
             </body>
         </body>
+      <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" pos="0 0 0" quat="0 1 0 0" />
+        <geom type="mesh" mesh="franka_adapter_male" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" pos="0 0 0" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.038 0.001" pos="0 0 -0.019" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 -0.01" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 -0.01" material="act_robotiq_2f85_robotiq_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
       </body>
   </worldbody>
 

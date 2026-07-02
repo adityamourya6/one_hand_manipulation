@@ -104,7 +104,7 @@
     </asset>
 
   <worldbody>
-    <body name="act_shadow_dex_ee_tool_physical_shadow_dex_ee" pos="3.0 3.7 0.15" quat="0.7071068 0.7071068 0 0" childclass="act_shadow_dex_ee_right_hand">
+    <body name="act_shadow_dex_ee_tool_physical_shadow_dex_ee" pos="3.0 3.7 0.15" quat="0 0 0.707107 0.707107" childclass="act_shadow_dex_ee_right_hand">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
       <freejoint />
       <inertial mass="2.5" pos="0 0 -0.12" diaginertia="0.02 0.02 0.01" />
@@ -115,14 +115,6 @@
         <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
         
         
-        
-        <body name="act_shadow_dex_ee_adapter_male_base" pos="0 0 0" quat="0 1 0 0">
-        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
-            <geom type="mesh" mesh="franka_adapter_male" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
-            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" />
-        </body>
         
         <body name="act_shadow_dex_ee_shadow_dex_ee_tool_connector" pos="0 0 -0.023">
         <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
@@ -317,7 +309,12 @@
                   </body>
                 </body>
         </body>
-      </body>
+      <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" pos="0 0 0" quat="0 1 0 0" />
+            <geom type="mesh" mesh="franka_adapter_male" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" pos="0 0 0" quat="0 1 0 0" />
+            <geom type="cylinder" size="0.038 0.001" pos="0 0 -0.019" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 -0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+            <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 -0.01" material="act_shadow_dex_ee_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+        </body>
     </body>
   </worldbody>
 

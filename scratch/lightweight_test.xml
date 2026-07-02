@@ -1,5 +1,5 @@
 <mujoco>
-    <compiler angle="radian" autolimits="true" assetdir="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools"/>
+    <compiler angle="radian" autolimits="true" assetdir="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools"/>
     <option gravity="0 0 0"/>
     <visual>
         <global offwidth="1920" offheight="1080"/>
@@ -8,18 +8,72 @@
         <material name="black" rgba="0.1 0.1 0.1 1"/>
     </asset>
 
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/franka_hand.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/allegro_hand.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/shadow_dex_ee.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/shadow_dexee.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/power_drill.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/robotiq_2f85.xml"/>
-    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/final_spooled_tools/cobot_pump.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/adapter_assets.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/franka_hand.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/allegro_hand.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/shadow_dex_ee.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/shadow_dexee.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/power_drill.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/robotiq_2f85.xml"/>
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/cobot_pump.xml"/>
 
     <worldbody>
         <light pos="0 0 2" dir="0 0 -1" directional="true"/>
-        <geom type="plane" size="2 2 0.1" material="franka_off_white" pos="0 0 -0.5"/>
+        <geom type="plane" size="2 2 0.1" material="black" pos="0 0 -0.5"/>
 
+        <body pos="0 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="franka_hand_anchor" pos="0 0 0"/>
+        </body>
+        
+        <body pos="0.3 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="allegro_hand_anchor" pos="0 0 0"/>
+        </body>
+
+        <body pos="0.6 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="shadow_dex_ee_anchor" pos="0 0 0"/>
+        </body>
+
+        <body pos="0.9 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="shadow_dexee_anchor" pos="0 0 0"/>
+        </body>
+
+        <body pos="1.2 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="power_drill_anchor" pos="0 0 0"/>
+        </body>
+
+        <body pos="1.5 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="robotiq_2f85_anchor" pos="0 0 0"/>
+        </body>
+
+        <body pos="1.8 -0.6 0">
+            <freejoint/>
+            <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>
+            <site name="cobot_pump_anchor" pos="0 0 0"/>
+        </body>
+    </worldbody>
+    
+    <equality>
+        <weld body1="act_franka_hand_tool_physical_franka_hand" body2="world" relpose="0 0 0 1 0 0 0"/>
+        <weld body1="act_allegro_hand_tool_physical_allegro_hand" body2="world" relpose="0.3 0 0 1 0 0 0"/>
+        <weld body1="act_shadow_dex_ee_tool_physical_shadow_dex_ee" body2="world" relpose="0.6 0 0 1 0 0 0"/>
+        <weld body1="act_shadow_dexee_tool_physical_shadow_dexee" body2="world" relpose="0.9 0 0 1 0 0 0"/>
+        <weld body1="act_power_drill_tool_physical_power_drill" body2="world" relpose="1.2 0 0 1 0 0 0"/>
+        <weld body1="act_robotiq_2f85_tool_physical_robotiq_2f85" body2="world" relpose="1.5 0 0 1 0 0 0"/>
+        <weld body1="act_cobot_pump_tool_physical_cobot_pump" body2="world" relpose="1.8 0 0 1 0 0 0"/>
+    </equality>
+</mujoco>
         <body pos="0 -0.6 0">
             <freejoint/>
             <geom type="sphere" size="0.01" mass="1" contype="0" conaffinity="0"/>

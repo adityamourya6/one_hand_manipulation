@@ -105,6 +105,9 @@ def main():
         ("shadow_hand2", poses["shadow2_pre"], poses["shadow2_dock"])
     ]
 
+    import random
+    random.shuffle(tools_sequence)
+
     time.sleep(0.2)
     
     node.get_logger().info("STARTING MATING VERIFICATION CYCLE")
