@@ -222,14 +222,13 @@
 
 
   <actuator>
-    <general class="panda" name="actuator1" joint="fer_joint1" gainprm="4500" biasprm="0 -4500 -450" />
-    <general class="panda" name="actuator2" joint="fer_joint2" gainprm="4500" biasprm="0 -4500 -450" ctrlrange="-1.7628 1.7628" />
-    <general class="panda" name="actuator3" joint="fer_joint3" gainprm="3500" biasprm="0 -3500 -350" />
-    <general class="panda" name="actuator4" joint="fer_joint4" gainprm="3500" biasprm="0 -3500 -350" ctrlrange="-3.0718 -0.0698" />
-    <general class="panda" name="actuator5" joint="fer_joint5" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" />
-    <general class="panda" name="actuator6" joint="fer_joint6" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" ctrlrange="-0.0175 3.7525" />
-    <general class="panda" name="actuator7" joint="fer_joint7" gainprm="2000" biasprm="0 -2000 -200" forcerange="-12 12" />
-
+    <general class="panda" name="actuator1" joint="fer_joint1" gainprm="45000" biasprm="0 -45000 -4500" forcerange="-1000 1000" />
+    <general class="panda" name="actuator2" joint="fer_joint2" gainprm="45000" biasprm="0 -45000 -4500" ctrlrange="-1.7628 1.7628" forcerange="-1000 1000" />
+    <general class="panda" name="actuator3" joint="fer_joint3" gainprm="35000" biasprm="0 -35000 -3500" forcerange="-1000 1000" />
+    <general class="panda" name="actuator4" joint="fer_joint4" gainprm="35000" biasprm="0 -35000 -3500" ctrlrange="-3.0718 -0.0698" forcerange="-1000 1000" />
+    <general class="panda" name="actuator5" joint="fer_joint5" gainprm="20000" biasprm="0 -20000 -2000" forcerange="-1000 1000" />
+    <general class="panda" name="actuator6" joint="fer_joint6" gainprm="20000" biasprm="0 -20000 -2000" ctrlrange="-0.0175 3.7525" forcerange="-1000 1000" />
+    <general class="panda" name="actuator7" joint="fer_joint7" gainprm="20000" biasprm="0 -20000 -2000" forcerange="-1000 1000" />
   </actuator>
 
   <keyframe>
