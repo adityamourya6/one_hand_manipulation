@@ -85,39 +85,47 @@ class MoveAndTeleportNode(Node):
         self.get_logger().info('STARTING TOOL SWAP SEQUENCE')
         
         # First pick up the franka_hand
-        self.get_logger().info("ATTACHING franka_hand to wrist...")
-        self.set_weld("robot_to_tool_clean_franka_hand", True)
-        self.set_weld("tool_to_table_clean_franka_hand", False)
+        current_tool = None
         
-        self.get_logger().info("Waiting 10 seconds...")
-        time.sleep(10.0)
-        
-        current_tool = "franka_hand"
-        
-        for next_tool in self.tools[1:]:  # Loop through remaining tools
-            self.get_logger().info(f"================ {next_tool.upper()} ================")
+        for tool in self.tools:
+            self.get_logger().info(f"================ {tool.upper()} ================")
             
-            # Drop current tool
-            self.get_logger().info(f"RELEASING {current_tool} back to table...")
-            self.set_weld(f"tool_to_table_clean_{current_tool}", True)
-            self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+            # If we have a current tool attached, send it back to the table smoothly
+            if current_tool is not None:
+                self.get_logger().info(f"RELEASING {current_tool} back to table...")
+                # Activate soft return to table
+                self.set_weld(f"tool_to_table_soft_clean_{current_tool}", True)
+                # Deactivate hard robot weld
+                self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+                time.sleep(1.0) # Wait for it to smoothly fly back to table
+                # Activate hard table weld
+                self.set_weld(f"tool_to_table_clean_{current_tool}", True)
+                # Deactivate soft table weld
+                self.set_weld(f"tool_to_table_soft_clean_{current_tool}", False)
+                
+            self.get_logger().info(f"ATTACHING {tool} to wrist...")
+            # Activate soft pull to robot
+            self.set_weld(f"robot_to_tool_soft_clean_{tool}", True)
+            # Deactivate hard table weld
+            self.set_weld(f"tool_to_table_clean_{tool}", False)
+            time.sleep(1.0) # Wait for it to smoothly fly to wrist
+            # Activate hard robot weld
+            self.set_weld(f"robot_to_tool_clean_{tool}", True)
+            # Deactivate soft pull
+            self.set_weld(f"robot_to_tool_soft_clean_{tool}", False)
             
-            time.sleep(1.0)
-            
-            # Attach next tool
-            self.get_logger().info(f"ATTACHING {next_tool} to wrist...")
-            self.set_weld(f"robot_to_tool_clean_{next_tool}", True)
-            self.set_weld(f"tool_to_table_clean_{next_tool}", False)
+            current_tool = tool
             
             self.get_logger().info("Waiting 10 seconds...")
             time.sleep(10.0)
-            
-            current_tool = next_tool
-            
-        # Drop the last tool
-        self.get_logger().info(f"RELEASING {current_tool} back to table...")
-        self.set_weld(f"tool_to_table_clean_{current_tool}", True)
-        self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+
+        if current_tool is not None:
+            self.get_logger().info(f"RELEASING {current_tool} back to table...")
+            self.set_weld(f"tool_to_table_soft_clean_{current_tool}", True)
+            self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+            time.sleep(1.0)
+            self.set_weld(f"tool_to_table_clean_{current_tool}", True)
+            self.set_weld(f"tool_to_table_soft_clean_{current_tool}", False)
         
         self.get_logger().info('MATING SEQUENCE COMPLETE')
 
