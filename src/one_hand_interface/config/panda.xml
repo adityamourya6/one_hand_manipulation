@@ -222,13 +222,13 @@
 
 
   <actuator>
-    <general class="panda" name="actuator1" joint="fer_joint1" gainprm="45000" biasprm="0 -45000 -4500" forcerange="-1000 1000" />
-    <general class="panda" name="actuator2" joint="fer_joint2" gainprm="45000" biasprm="0 -45000 -4500" ctrlrange="-1.7628 1.7628" forcerange="-1000 1000" />
-    <general class="panda" name="actuator3" joint="fer_joint3" gainprm="35000" biasprm="0 -35000 -3500" forcerange="-1000 1000" />
-    <general class="panda" name="actuator4" joint="fer_joint4" gainprm="35000" biasprm="0 -35000 -3500" ctrlrange="-3.0718 -0.0698" forcerange="-1000 1000" />
-    <general class="panda" name="actuator5" joint="fer_joint5" gainprm="20000" biasprm="0 -20000 -2000" forcerange="-1000 1000" />
-    <general class="panda" name="actuator6" joint="fer_joint6" gainprm="20000" biasprm="0 -20000 -2000" ctrlrange="-0.0175 3.7525" forcerange="-1000 1000" />
-    <general class="panda" name="actuator7" joint="fer_joint7" gainprm="20000" biasprm="0 -20000 -2000" forcerange="-1000 1000" />
+    <general class="panda" name="actuator1" joint="fer_joint1" gainprm="450000" biasprm="0 -450000 -45000" forcerange="-10000 10000" />
+    <general class="panda" name="actuator2" joint="fer_joint2" gainprm="450000" biasprm="0 -450000 -45000" ctrlrange="-1.7628 1.7628" forcerange="-10000 10000" />
+    <general class="panda" name="actuator3" joint="fer_joint3" gainprm="350000" biasprm="0 -350000 -35000" forcerange="-10000 10000" />
+    <general class="panda" name="actuator4" joint="fer_joint4" gainprm="350000" biasprm="0 -350000 -35000" ctrlrange="-3.0718 -0.0698" forcerange="-10000 10000" />
+    <general class="panda" name="actuator5" joint="fer_joint5" gainprm="200000" biasprm="0 -200000 -20000" forcerange="-10000 10000" />
+    <general class="panda" name="actuator6" joint="fer_joint6" gainprm="200000" biasprm="0 -200000 -20000" ctrlrange="-0.0175 3.7525" forcerange="-10000 10000" />
+    <general class="panda" name="actuator7" joint="fer_joint7" gainprm="200000" biasprm="0 -200000 -20000" forcerange="-10000 10000" />
   </actuator>
 
   <keyframe>

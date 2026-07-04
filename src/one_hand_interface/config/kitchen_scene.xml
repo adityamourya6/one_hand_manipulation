@@ -61,31 +61,31 @@
 
     
     <weld name="tool_to_table_clean_franka_hand" body1="clean_tools_table" body2="act_franka_hand_tool_physical_franka_hand" active="true" />
-    <weld name="robot_to_tool_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_robotiq_2f85" body1="clean_tools_table" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" active="true" />
-    <weld name="robot_to_tool_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_cobot_pump" body1="clean_tools_table" body2="act_cobot_pump_tool_physical_cobot_pump" active="true" />
-    <weld name="robot_to_tool_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_power_drill" body1="clean_tools_table" body2="act_power_drill_tool_physical_power_drill" active="true" />
-    <weld name="robot_to_tool_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_shadow_dexee" body1="clean_tools_table" body2="act_shadow_dexee_tool_physical_shadow_dexee" active="true" />
-    <weld name="robot_to_tool_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_allegro_hand" body1="clean_tools_table" body2="act_allegro_hand_tool_physical_allegro_hand" active="true" />
-    <weld name="robot_to_tool_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
     
     <weld name="tool_to_table_clean_shadow_dex_ee" body1="clean_tools_table" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" active="true" />
-    <weld name="robot_to_tool_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 0 1 0 0" active="false" />
+    <weld name="robot_to_tool_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
 
   </equality>
 
