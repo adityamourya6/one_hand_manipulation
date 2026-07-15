@@ -7,14 +7,31 @@ Before we move on to Phase 2 (RViz integration and skeletons), we must ensure Ph
 ## Open Questions
 
 > [!TIP]
-> **Environment Scale:** Massive datasets like `RoboCasa` (which feature 2,500+ kitchen scenes) can take hundreds of gigabytes and hours to download. I propose we extract a single, highly-detailed, confined "kitchen corner" or "laboratory workspace" from the open-source **`robosuite`** library, and augment it with 5-10 high-fidelity household objects (e.g., cans, cereal boxes, tools). This will give us the professional environment you want instantly. Are you okay with this targeted approach?
+> **Environment Scale:** Massive datasets like `RoboCasa` (which feature 2,500+ kitchen scenes) can # Fix Tool Mating Twitching and RViz Visuals
+
+We have two separate issues to fix:
+
+1. **RViz vs MuJoCo Mismatch:** MuJoCo accurately simulates the Robotiq's internal springs pulling the fingers open, while RViz defaults to `0.0` (closed) because it lacks physics. We will configure the RViz publisher to default to the "open" position to match MuJoCo perfectly.
+2. **The Mating Twitching:** You requested that we do exactly what we did in the successful mating tests (using the `robotiq_pre` and `robotiq_dock` angles, and the instantaneous weld snap). 
+However, **we cannot reuse those exact joint angles**. In the old successful test, the robot was mounted at `[2.8, 1.8]` and the table was at `[3.0, 3.0]`. Now, the robot is mounted at `[-0.25, 0]` and the table is right in front of it at `[0.0, 0.4]`. 
+If we use the old angles, the robot will reach behind itself to empty air! 
 
 ## Proposed Changes
 
-### 1. Professional Environment Integration
-Instead of building a simple table from scratch, we will leverage industry-standard open-source XMLs.
-- **Download Assets:** We will download professional XML arenas (featuring walls, tables, and bins) and detailed manipulation objects from `robosuite`.
-- **Refactor `kitchen_scene.xml`:** We will replace the basic boxes with these high-fidelity `<include>` models, ensuring the workspace is confined to force the robot to maneuver carefully.
+### `sim.launch.py`
+- [MODIFY] [sim.launch.py](file:///home/mourya/one_hand_ws/src/one_hand_interface/launch/sim.launch.py)
+  - Configure the `joint_state_publisher` to publish the exact joint values that represent the "open" state (`0.8` for the driver joints). This will make RViz visually match MuJoCo.
+
+### `test_move_and_teleport.py`
+- [MODIFY] [test_move_and_teleport.py](file:///home/mourya/one_hand_ws/scratch/test_move_and_teleport.py)
+  - Replace the "downward crane pose" with a new `pre_dock` and `dock` pose that correctly points the robot wrist **horizontally** to match the tool lying flat on the table at `[0.0, 0.4]`.
+  - Revert the logic to exactly match what we did in the successful tests: perform an instantaneous hard weld snap when docked, completely removing the "soft weld teleportation" logic which is no longer needed when perfectly docked.
+
+## Verification Plan
+1. Start the simulation.
+2. Visually verify in RViz and MuJoCo that the Robotiq gripper is OPEN in both.
+3. Run the mating script.
+4. Verify the robot smoothly moves horizontally into the tool and docks instantly without any twitching.
 
 ### 2. Finalize the Gripper Control (Phase 1 Checklist)
 Our arm is currently running, but the fingers are lifeless. We must finish the fundamental hardware mapping.

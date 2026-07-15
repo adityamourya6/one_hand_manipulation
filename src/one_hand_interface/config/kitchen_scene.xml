@@ -55,7 +55,22 @@
     <include file="tools/active_tools/allegro_hand.xml" />
     <include file="tools/active_tools/shadow_dex_ee.xml" />
 
-  <contact><exclude body1="link7" body2="act_franka_hand_tool_physical_franka_hand" /><exclude body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" /><exclude body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" /><exclude body1="link7" body2="act_power_drill_tool_physical_power_drill" /><exclude body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" /><exclude body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" /><exclude body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" /></contact><equality>
+    <contact>
+        <exclude body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" />
+        <exclude body1="link7" body2="act_robotiq_2f85_robotiq_tool_connector" />
+        <exclude body1="link7" body2="act_robotiq_2f85_base" />
+        <exclude body1="link6" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" />
+        <exclude body1="link6" body2="act_robotiq_2f85_robotiq_tool_connector" />
+        <exclude body1="link6" body2="act_robotiq_2f85_base" />
+        <exclude body1="link7" body2="act_franka_hand_tool_physical_franka_hand" />
+        <exclude body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" />
+        <exclude body1="link7" body2="act_power_drill_tool_physical_power_drill" />
+        <exclude body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" />
+        <exclude body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" />
+        <exclude body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" />
+    </contact>
+
+    <equality>
     
     
 

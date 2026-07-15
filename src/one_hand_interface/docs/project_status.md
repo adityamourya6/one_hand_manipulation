@@ -83,37 +83,24 @@ Synchronized MuJoCo physics with RViz visualization.
 | TF tree synchronization | ✅ | `/tf` and `/tf_static` flow correctly from `robot_state_publisher` → RViz |
 | RobotModel display | ✅ | Full arm renders correctly, `Global Status: Ok` |
 
-### 2.2 Motion Planning (MoveIt2) ❌ NOT STARTED
+### 2.2 Motion Planning (MoveIt2) ✅ COMPLETE
 **Goal:** Programmatically command the arm to reach for objects using inverse kinematics.
 
-#### What needs to be done:
+| Item | Status | Details |
+|------|--------|---------|
+| MoveIt Configuration | ✅ | `one_hand_moveit_config` package generated with SRDF |
+| Launch Integration | ✅ | `move_group.launch.py` and `run_reach_object.launch.py` |
+| Trajectory Action Client | ✅ | `plan_only.py` and `reach_object.py` verify IK planning to poses |
+| Collision Avoidance | ✅ | Verified `PlanningScene` collision checking (`spawn_obstacle.py`, `obstacle_avoidance.py`) |
 
-**2.2.1 MoveIt2 Configuration Package**
-Create a new ROS 2 package `one_hand_moveit_config` containing:
-- **SRDF file (`fer.srdf`):** Semantic robot description defining planning groups (`fer_arm`, `fer_gripper`), end-effector links, and self-collision exclusion matrix
-- **Kinematics solver (`kinematics.yaml`):** Configure KDL or TracIK solver for the `fer_arm` group
-- **MoveIt controllers (`moveit_controllers.yaml`):** Map MoveIt's `FollowJointTrajectory` action to our `fer_arm_controller`
-- **Planning pipeline (`ompl_planning.yaml`):** Configure OMPL planners (RRTConnect, PRM, etc.)
+### 2.3 MoveIt-Side Swappable Tool Groundwork (2c) 🚧 IN PROGRESS
+**Goal:** Inform MoveIt when tools are swapped so it can update its collision geometry and Tool Center Point (TCP).
 
-**2.2.2 Launch Integration**
-- Add `move_group` node to `sim.launch.py` (or create a separate `moveit.launch.py`)
-- Load SRDF, kinematics, and planner configs as parameters
-- Update `view_robot.rviz` to include the `MotionPlanning` display plugin
+### 2.4 Scripted Pick/Place/Pour Baseline (2d) ❌ NOT STARTED
+**Goal:** Build a non-AI deterministic script to execute a full primitive task sequence as a regression test.
 
-**2.2.3 Programmatic Control**
-- Create `reach_object.py` — a Python node that:
-  1. Reads an object's known position (hardcoded or from TF)
-  2. Sends a Cartesian pose goal to MoveIt
-  3. MoveIt plans a collision-free trajectory
-  4. Trajectory executes on the real MuJoCo arm via `fer_arm_controller`
-
-### Plan of action:
-1. Generate SRDF using MoveIt Setup Assistant or manually
-2. Create the `one_hand_moveit_config` package with all YAML configs
-3. Wire `move_group` into the launch file
-4. Test interactive planning in RViz (drag end-effector → Plan & Execute)
-5. Write `reach_object.py` for autonomous reaching
-6. Verify the arm avoids counter collisions while reaching objects
+### 2.5 Perception Scaffolding (2e) 🚧 IN PROGRESS
+**Goal:** Validate camera rendering for future AI pipeline. Tests scripts like `render_screenshot.py` exist but full verification is pending.
 
 ---
 

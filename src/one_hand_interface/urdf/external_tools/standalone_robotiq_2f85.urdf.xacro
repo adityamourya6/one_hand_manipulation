@@ -1,63 +1,295 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="standalone_robotiq_2f85">
+  <link name="robotiq_base_link"/>
+  <material name="dark_gray">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+<!-- Link: robotiq_2f85_custom_adapter -->
+<link name="robotiq_2f85_custom_adapter">
+  
+  <visual>
+    <origin xyz="0 0 0.019" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><cylinder radius="0.038" length="0.002"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 -0.0415 0.01" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><box size="0.06 0.002 0.02"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0.0415 0.01" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><box size="0.06 0.002 0.02"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="robotiq_base_link_to_robotiq_2f85_custom_adapter" type="fixed">
+  <parent link="robotiq_base_link"/>
+  <child link="robotiq_2f85_custom_adapter"/>
+  <origin xyz="0 0 0" rpy="3.1416 -0.0000 -1.5708"/>
+</joint>
 
-  <xacro:include filename="$(find one_hand_interface)/urdf/schunk_tool_plate.xacro"/>
+<!-- Link: robotiq_tool_connector -->
+<link name="robotiq_tool_connector">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base_mount.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base_mount.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="robotiq_base_link_to_robotiq_tool_connector" type="fixed">
+  <parent link="robotiq_base_link"/>
+  <child link="robotiq_tool_connector"/>
+  <origin xyz="0 0 -0.029" rpy="3.1416 0.0000 0.0000"/>
+</joint>
 
-  <!-- Mount point for the Schunk adapter plate -->
-  <link name="schunk_mount"/>
+<!-- Link: base -->
+<link name="base">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="robotiq_tool_connector_to_base" type="fixed">
+  <parent link="robotiq_tool_connector"/>
+  <child link="base"/>
+  <origin xyz="0 0 0.0038" rpy="0.0000 0.0000 -2.0344"/>
+</joint>
 
-  <joint name="mount_to_plate" type="fixed">
-    <parent link="schunk_mount"/>
-    <child link="robotiq_base_link_schunk_plate"/>
-    <origin xyz="0 0 -0.02" rpy="0 0 0"/>
-  </joint>
+<!-- Link: right_driver -->
+<link name="right_driver">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_right_driver_joint" type="revolute">
+  <parent link="base"/>
+  <child link="right_driver"/>
+  <origin xyz="0 0.0306011 0.054904" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
 
-  <!-- The base link of the Robotiq Gripper -->
-  <link name="robotiq_base_link">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <!-- Using the base mount STL from the Menagerie -->
-        <mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base_mount.stl"/>
-      </geometry>
-      <material name="black">
-        <color rgba="0.1 0.1 0.1 1.0"/>
-      </material>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <!-- Simplify collision to a cylinder to make MoveIt planning faster -->
-        <cylinder radius="0.04" length="0.05"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.9"/>
-      <origin xyz="0 0 0"/>
-      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
-    </inertial>
-  </link>
+<!-- Link: right_coupler -->
+<link name="right_coupler">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_right_coupler_joint" type="revolute">
+  <parent link="right_driver"/>
+  <child link="right_coupler"/>
+  <origin xyz="0 0.0315 -0.0041" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
 
-  <!-- Generate the standard Schunk Adapter Plate connected to our base link -->
-  <xacro:schunk_tool_plate tool_base_link="robotiq_base_link"/>
+<!-- Link: right_spring_link -->
+<link name="right_spring_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_right_spring_link_joint" type="revolute">
+  <parent link="base"/>
+  <child link="right_spring_link"/>
+  <origin xyz="0 0.0132 0.0609" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
 
-  <!-- Note: This is a simplified MoveIt URDF used ONLY for collision/kinematics.
-       The actual detailed dynamics and actuation of the gripper fingers 
-       are loaded natively in the MuJoCo scene via MJCF! -->
-       
-  <link name="robotiq_fingers_bounding_box">
-    <collision>
-      <!-- A bounding box approximating the space the fingers take up -->
-      <origin xyz="0 0 0.1" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.15 0.05 0.1"/>
-      </geometry>
-    </collision>
-  </link>
-  <joint name="robotiq_base_to_fingers" type="fixed">
-    <parent link="robotiq_base_link"/>
-    <child link="robotiq_fingers_bounding_box"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-  </joint>
+<!-- Link: right_follower -->
+<link name="right_follower">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_right_follower_joint" type="revolute">
+  <parent link="right_spring_link"/>
+  <child link="right_follower"/>
+  <origin xyz="0 0.055 0.0375" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: right_pad -->
+<link name="right_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/pad.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="right_follower_to_right_pad" type="fixed">
+  <parent link="right_follower"/>
+  <child link="right_pad"/>
+  <origin xyz="0 -0.0189 0.01352" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: right_silicone_pad -->
+<link name="right_silicone_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/silicone_pad.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="right_pad_to_right_silicone_pad" type="fixed">
+  <parent link="right_pad"/>
+  <child link="right_silicone_pad"/>
+  <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: left_driver -->
+<link name="left_driver">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_left_driver_joint" type="revolute">
+  <parent link="base"/>
+  <child link="left_driver"/>
+  <origin xyz="0 -0.0306011 0.054904" rpy="0.0000 0.0000 3.1416"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_coupler -->
+<link name="left_coupler">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_left_coupler_joint" type="revolute">
+  <parent link="left_driver"/>
+  <child link="left_coupler"/>
+  <origin xyz="0 0.0315 -0.0041" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_spring_link -->
+<link name="left_spring_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_left_spring_link_joint" type="revolute">
+  <parent link="base"/>
+  <child link="left_spring_link"/>
+  <origin xyz="0 -0.0132 0.0609" rpy="0.0000 0.0000 3.1416"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_follower -->
+<link name="left_follower">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="act_robotiq_2f85_left_follower_joint" type="revolute">
+  <parent link="left_spring_link"/>
+  <child link="left_follower"/>
+  <origin xyz="0 0.055 0.0375" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_pad -->
+<link name="left_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/pad.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="left_follower_to_left_pad" type="fixed">
+  <parent link="left_follower"/>
+  <child link="left_pad"/>
+  <origin xyz="0 -0.0189 0.01352" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: left_silicone_pad -->
+<link name="left_silicone_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/silicone_pad.stl" scale="0.001 0.001 0.001"/></geometry>
+    <material name="dark_gray"><color rgba="0.2 0.2 0.2 1.0"/></material>
+  </visual>
+</link>
+<joint name="left_pad_to_left_silicone_pad" type="fixed">
+  <parent link="left_pad"/>
+  <child link="left_silicone_pad"/>
+  <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
 
 </robot>

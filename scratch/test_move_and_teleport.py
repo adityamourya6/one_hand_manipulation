@@ -3,6 +3,7 @@ from rclpy.node import Node
 from mujoco_ros2_control_msgs.srv import SetWeld
 from control_msgs.action import FollowJointTrajectory
 from trajectory_msgs.msg import JointTrajectoryPoint
+from std_msgs.msg import String
 from rclpy.action import ActionClient
 import time
 
@@ -12,17 +13,12 @@ class MoveAndTeleportNode(Node):
         
         # Tools to cycle through (we start with franka_hand)
         self.tools = [
-            "franka_hand",
-            "robotiq_2f85",
-            "cobot_pump",
-            "power_drill",
-            "shadow_dexee",
-            "allegro_hand",
-            "shadow_dex_ee"
+            "robotiq_2f85"
         ]
         
         self.weld_client = self.create_client(SetWeld, '/weld_plugin/set_weld')
         self.trajectory_client = ActionClient(self, FollowJointTrajectory, '/fer_arm_controller/follow_joint_trajectory')
+        self.active_tool_pub = self.create_publisher(String, '/active_tool', 10)
 
     def set_weld(self, weld_name, active):
         req = SetWeld.Request()
@@ -41,6 +37,8 @@ class MoveAndTeleportNode(Node):
     def move_to_change_spot(self):
         self.get_logger().info('Waiting for trajectory action server...')
         self.trajectory_client.wait_for_server()
+        self.get_logger().info('Trajectory server found. Waiting 15s for controller manager to fully activate...')
+        time.sleep(15.0)
         
         goal_msg = FollowJointTrajectory.Goal()
         goal_msg.trajectory.joint_names = [
@@ -48,13 +46,19 @@ class MoveAndTeleportNode(Node):
             'fer_joint5', 'fer_joint6', 'fer_joint7'
         ]
         
-        point = JointTrajectoryPoint()
-        # The change spot (downward crane pose swinging 90 degrees left)
-        point.positions = [1.57079, 0.0, 0.0, -1.57079, 0.0, 1.57079, -0.7853]
-        point.time_from_start.sec = 1
-        point.time_from_start.nanosec = 500000000
-        
-        goal_msg.trajectory.points.append(point)
+        from builtin_interfaces.msg import Duration
+
+        pre_dock = [0.0, 0.8, 0.0, -1.8, 0.0, 1.57, -0.7853]
+        goal_msg.trajectory.points.append(JointTrajectoryPoint(
+            positions=pre_dock,
+            time_from_start=Duration(sec=4, nanosec=0)
+        ))
+
+        dock = [0.0, 1.0, 0.0, -2.0, 0.0, 1.57, -0.7853]
+        goal_msg.trajectory.points.append(JointTrajectoryPoint(
+            positions=dock,
+            time_from_start=Duration(sec=6, nanosec=0)
+        ))
         
         self.get_logger().info('Moving to tool change spot...')
         send_goal_future = self.trajectory_client.send_goal_async(goal_msg)
@@ -93,26 +97,16 @@ class MoveAndTeleportNode(Node):
             # If we have a current tool attached, send it back to the table smoothly
             if current_tool is not None:
                 self.get_logger().info(f"RELEASING {current_tool} back to table...")
-                # Activate soft return to table
-                self.set_weld(f"tool_to_table_soft_clean_{current_tool}", True)
-                # Deactivate hard robot weld
-                self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
-                time.sleep(1.0) # Wait for it to smoothly fly back to table
-                # Activate hard table weld
                 self.set_weld(f"tool_to_table_clean_{current_tool}", True)
-                # Deactivate soft table weld
-                self.set_weld(f"tool_to_table_soft_clean_{current_tool}", False)
+                self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+                self.active_tool_pub.publish(String(data="none"))
+                time.sleep(1.0)
                 
             self.get_logger().info(f"ATTACHING {tool} to wrist...")
-            # Activate soft pull to robot
-            self.set_weld(f"robot_to_tool_soft_clean_{tool}", True)
-            # Deactivate hard table weld
-            self.set_weld(f"tool_to_table_clean_{tool}", False)
-            time.sleep(1.0) # Wait for it to smoothly fly to wrist
-            # Activate hard robot weld
             self.set_weld(f"robot_to_tool_clean_{tool}", True)
-            # Deactivate soft pull
-            self.set_weld(f"robot_to_tool_soft_clean_{tool}", False)
+            self.set_weld(f"tool_to_table_clean_{tool}", False)
+            
+            self.active_tool_pub.publish(String(data=tool))
             
             current_tool = tool
             
@@ -121,11 +115,9 @@ class MoveAndTeleportNode(Node):
 
         if current_tool is not None:
             self.get_logger().info(f"RELEASING {current_tool} back to table...")
-            self.set_weld(f"tool_to_table_soft_clean_{current_tool}", True)
-            self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
-            time.sleep(1.0)
             self.set_weld(f"tool_to_table_clean_{current_tool}", True)
-            self.set_weld(f"tool_to_table_soft_clean_{current_tool}", False)
+            self.set_weld(f"robot_to_tool_clean_{current_tool}", False)
+            self.active_tool_pub.publish(String(data="none"))
         
         self.get_logger().info('MATING SEQUENCE COMPLETE')
 

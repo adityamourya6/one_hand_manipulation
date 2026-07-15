@@ -1,79 +1,80 @@
 import mujoco
 import numpy as np
-import math
+from scipy.spatial.transform import Rotation
 
-m = mujoco.MjModel.from_xml_path("/home/mourya/one_hand_ws/src/one_hand_interface/config/kitchen_scene.xml")
+model_path = "/home/mourya/one_hand_ws/src/one_hand_interface/config/kitchen_scene.xml"
+m = mujoco.MjModel.from_xml_path(model_path)
 d = mujoco.MjData(m)
 
-body_id = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "hand")
+body_name = "link7"
+body_id = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, body_name)
 joint_names = [f"fer_joint{i}" for i in range(1, 8)]
-qpos_indices = [m.jnt_qposadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, j)] for j in joint_names]
-dof_indices = [m.jnt_dofadr[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, j)] for j in joint_names]
+joint_ids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name) for name in joint_names]
+qpos_indices = [m.jnt_qposadr[jid] for jid in joint_ids]
 
-def solve_ik(name, target_pos, target_quat_xyzw, q_init):
-    # MuJoCo uses wxyz for quaternions
-    target_quat = np.array([target_quat_xyzw[3], target_quat_xyzw[0], target_quat_xyzw[1], target_quat_xyzw[2]], dtype=np.float64)
-    q = np.array(q_init, dtype=np.float64)
-    
-    alpha = 0.5
-    for step in range(1000):
-        d.qpos[qpos_indices] = q
-        mujoco.mj_kinematics(m, d)
-        mujoco.mj_comPos(m, d)
-        
-        current_pos = d.xpos[body_id]
-        current_quat = np.zeros(4)
-        mujoco.mju_mat2Quat(current_quat, d.xmat[body_id])
-        
-        err = np.zeros(6, dtype=np.float64)
-        err[:3] = target_pos - current_pos
-        mujoco.mju_subQuat(err[3:], target_quat, current_quat)
-        
-        if np.linalg.norm(err) < 1e-4:
-            print(f"    '{name}': {q.tolist()},")
-            return q
-            
-        jacp = np.zeros((3, m.nv))
-        jacr = np.zeros((3, m.nv))
-        mujoco.mj_jacBody(m, d, jacp, jacr, body_id)
-        
-        J = np.vstack([jacp[:, dof_indices], jacr[:, dof_indices]])
-        J_pinv = J.T @ np.linalg.inv(J @ J.T + np.eye(6)*1e-3)
-        dq = J_pinv @ err
-        q += alpha * dq
-        qmin = np.array([-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973])
-        qmax = np.array([ 2.8973,  1.7628,  2.8973, -0.0698,  2.8973,  3.7525,  2.8973])
-        q = np.clip(q, qmin, qmax)
-        
-    print(f"FAILED {name}: err {np.linalg.norm(err)}")
-    print(f"  Target Pos: {target_pos}, Current Pos: {current_pos}")
-    print(f"  Target Quat: {target_quat}, Current Quat: {current_quat}")
-    print(f"  Best Joint state: {q.tolist()},")
-    return q
+# The tool is at pos="0 0.4 0.15" quat="0 0 0.707107 0.707107" (wxyz) -> xyzw = [0, 0.707, 0.707, 0]
+# The relpose in the weld is "0 0 0.107 0 0.707107 -0.707107 0" (wxyz) -> xyzw = [0.707, -0.707, 0, 0]
+tool_pos = np.array([0.0, 0.4, 0.15])
+tool_quat = Rotation.from_quat([0, 0.707107, 0.707107, 0]) # xyzw
 
-target_map = {
-    "safe": (np.array([0.0, 0.0, 0.9]), np.array([0.0, 1.0, 0.0, 0.0])),
-    
-    # Franka Hand is at slot y=0.325.
-    # The Spooled tool base is at Z=0.503. Adapter top is Z=0.107 relative to that, so Z=0.610.
-    # Wait, the rack slot is at Z=0.48 (box). The cylinder is at Z=0.5.
-    # We want the robot wrist (fer_link8) to go to Z=0.610 to perfectly align with the adapter!
-    "franka_pre": (np.array([-0.675, 0.325, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "franka_dock": (np.array([-0.675, 0.325, 0.610]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "franka_ext": (np.array([-0.675, 0.325, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    
-    # Mock task position
-    "mock": (np.array([-0.4, 0.0, 0.6]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    
-    # Robotiq 2F-85 is at slot y=-0.247.
-    "robotiq_pre": (np.array([-0.675, -0.247, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "robotiq_dock": (np.array([-0.675, -0.247, 0.610]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "robotiq_ext": (np.array([-0.675, -0.247, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-}
+rel_pos = np.array([0, 0, 0.107])
+rel_quat = Rotation.from_quat([0.707107, -0.707107, 0, 0]) # xyzw
 
-# Good initial guess (from standard upright position)
-q0 = np.array([0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785])
+wrist_quat = tool_quat * rel_quat.inv()
+wrist_pos = tool_pos - wrist_quat.apply(rel_pos)
 
-print("Computing IK solutions...")
-for name, (tpos, tquat) in target_map.items():
-    q0 = solve_ik(name, tpos, tquat, q0)
+target_pos = wrist_pos
+target_quat = wrist_quat.as_quat() # xyzw
+target_mat = wrist_quat.as_matrix()
+
+print(f"Target Pos: {target_pos}")
+print(f"Target Mat:\n{target_mat}")
+
+# Let's try starting from the exact robotiq_dock pose we know worked for X=3, Y=2.5!
+q = np.array([2.434, 1.532, 0.011, -1.573, -0.305, 3.104, 1.954])
+
+alpha = 0.1
+jacp = np.zeros((3, m.nv))
+jacr = np.zeros((3, m.nv))
+
+for step in range(5000):
+    d.qpos[qpos_indices] = q
+    mujoco.mj_kinematics(m, d)
+    mujoco.mj_comPos(m, d)
+    
+    pos = d.xpos[body_id]
+    mat = d.xmat[body_id].reshape(3, 3)
+    
+    if step == 0:
+        print(f"Initial Pos: {pos}")
+        print(f"Initial Mat:\n{mat}")
+    
+    err_pos = target_pos - pos
+    
+    rel_mat = target_mat @ mat.T
+    angle = np.arccos(np.clip((np.trace(rel_mat) - 1) / 2.0, -1, 1))
+    if angle < 1e-6:
+        err_rot = np.zeros(3)
+    else:
+        err_rot = (angle / (2 * np.sin(angle))) * np.array([
+            rel_mat[2, 1] - rel_mat[1, 2],
+            rel_mat[0, 2] - rel_mat[2, 0],
+            rel_mat[1, 0] - rel_mat[0, 1]
+        ])
+    
+    err = np.hstack([err_pos, err_rot])
+    if np.linalg.norm(err) < 1e-3:
+        print(f"Converged at step {step}!")
+        break
+        
+    mujoco.mj_jacBody(m, d, jacp, jacr, body_id)
+    J = np.vstack([jacp[:, qpos_indices], jacr[:, qpos_indices]])
+    
+    lambda_ = 0.01
+    J_pinv = J.T @ np.linalg.inv(J @ J.T + lambda_**2 * np.eye(6))
+    
+    dq = J_pinv @ err
+    q += alpha * dq
+
+print(f"Final Error: {np.linalg.norm(err)}")
+print(f"Joint Angles: {list(q)}")

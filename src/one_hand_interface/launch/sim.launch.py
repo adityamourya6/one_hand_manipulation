@@ -49,6 +49,62 @@ def launch_setup(context, *args, **kwargs):
         )
     )
 
+    tool_description_content = Command(
+        [
+            PathJoinSubstitution([FindExecutable(name="xacro")]),
+            " ",
+            PathJoinSubstitution([pkg_share, "urdf", "external_tools", "standalone_robotiq_2f85.urdf.xacro"]),
+        ]
+    )
+    tool_description_str = tool_description_content.perform(context)
+    tool_description = {"robot_description": ParameterValue(value=tool_description_str, value_type=str)}
+
+    # Robot state publisher for the tool
+    nodes.append(
+        Node(
+            package="robot_state_publisher",
+            executable="robot_state_publisher",
+            name="tool_state_publisher",
+            output="both",
+            parameters=[tool_description, {"use_sim_time": True}],
+            remappings=[
+                ("robot_description", "tool_description"),
+                ("joint_states", "tool_joint_states"),
+            ]
+        )
+    )
+
+    # Joint state publisher for the tool (publishes default 0.0 for internal joints)
+    nodes.append(
+        Node(
+            package='joint_state_publisher',
+            executable='joint_state_publisher',
+            name='tool_joint_state_publisher',
+            parameters=[{
+                'source_list': ['/tool_joint_states_actual'],
+                'zeros': {
+                    'act_robotiq_2f85_left_driver_joint': 0.0,
+                    'act_robotiq_2f85_right_spring_link_joint': 0.0090,
+                    'act_robotiq_2f85_left_spring_link_joint': 0.0090,
+                    'zeros.act_robotiq_2f85_right_coupler_joint': 0.0003,
+                    'zeros.act_robotiq_2f85_left_coupler_joint': 0.0003
+                }
+            }],
+            remappings=[
+                ('robot_description', 'tool_description'),
+                ('joint_states', 'tool_joint_states'),
+            ]
+        )
+    )
+
+    # Tool TF Sync node
+    nodes.append(
+        launch.actions.ExecuteProcess(
+            cmd=["python3", "/home/mourya/one_hand_ws/scratch/tool_tf_sync.py", "--ros-args", "-p", "use_sim_time:=true"],
+            output="both"
+        )
+    )
+
     # ros2_control node with MuJoCo
     nodes.append(
         Node(
@@ -96,7 +152,7 @@ def launch_setup(context, *args, **kwargs):
 
     moveit_config = (
         MoveItConfigsBuilder("fer", package_name="one_hand_moveit_config")
-        .robot_description(file_path="config/fer.urdf.xacro")
+        .robot_description(file_path="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/panda_mujoco_moveit.urdf.xacro")
         .to_moveit_configs()
     )
 

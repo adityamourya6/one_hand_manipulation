@@ -8,7 +8,7 @@ m = mujoco.MjModel.from_xml_path(model_path)
 d = mujoco.MjData(m)
 
 # Find the end effector site/body
-body_name = "fer_link8"
+body_name = "link7"
 body_id = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, body_name)
 joint_names = [f"fer_joint{i}" for i in range(1, 8)]
 joint_ids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, name) for name in joint_names]
@@ -34,41 +34,61 @@ def ik_cost(q, target_pos, target_quat_xyzw):
     
     return pos_err * 10.0 + rot_err
 
-targets = [
-    ("safe", [0.0, 0.0, 0.9], [0, 0, 0, 1]), # Note: scipy quat is x,y,z,w. our qx_u is 0,1,0,0
-    ("turn", None, None), 
-    ("franka_pre", [-0.675, 0.325, 0.65], [0, 0, 0, 1]),
-    ("franka_pre_rot", [-0.675, 0.325, 0.65], [-0.92387953, -0.38268343, 0.0, 0.0]),
-    ("franka_dock", [-0.675, 0.325, 0.473], [-0.92387953, -0.38268343, 0.0, 0.0]),
-    ("franka_ext", [-0.675, 0.325, 0.75], [-0.92387953, -0.38268343, 0.0, 0.0]),
-    ("mock", [0.4, 0.1, 0.9], [0, 0, 0, 1]),
-    ("robotiq_pre", [-0.675, -0.247, 0.65], [0, 0, 0, 1]),
-    ("robotiq_pre_rot", [-0.675, -0.247, 0.65], [-0.92387953, -0.38268343, 0.0, 0.0]),
-    ("robotiq_dock", [-0.675, -0.247, 0.473], [-0.92387953, -0.38268343, 0.0, 0.0])
+# Target
+tool_pos = np.array([0.0, 0.4, 0.15])
+tool_quat = Rotation.from_quat([0, 0.707107, 0.707107, 0]) # xyzw
+rel_pos = np.array([0, 0, 0.107])
+rel_quat = Rotation.from_quat([0.707107, -0.707107, 0, 0]) # xyzw
+wrist_quat = tool_quat * rel_quat.inv()
+wrist_pos = tool_pos - wrist_quat.apply(rel_pos)
+
+print(f"Target Wrist Pos: {wrist_pos}")
+print(f"Target Wrist Quat (xyzw): {wrist_quat.as_quat()}")
+
+best_res = None
+best_cost = 1e9
+
+# Base guess from old Dock pose
+base_q = np.array([2.434, 1.532, 0.011, -1.573, -0.305, 3.104, 1.954])
+
+bounds = [
+    (-2.8973, 2.8973),
+    (-1.7628, 1.7628),
+    (-2.8973, 2.8973),
+    (-3.0718, -0.0698),
+    (-2.8973, 2.8973),
+    (-0.0175, 3.7525),
+    (-2.8973, 2.8973)
 ]
 
-# We need to map our qx,qy,qz,qw (which is x,y,z,w) directly.
-# Wait, my qw_u is 0.0, qx_u=0, qy=1.0, qz=0. So that is (0, 1, 0, 0) in xyzw.
-target_map = {
-    "safe": (np.array([0.0, 0.0, 0.9]), np.array([0.0, 1.0, 0.0, 0.0])),
-    "mock": (np.array([0.4, 0.1, 0.9]), np.array([0.0, 1.0, 0.0, 0.0])),
-    "franka_pre": (np.array([-0.675, 0.325, 0.65]), np.array([0.0, 1.0, 0.0, 0.0])),
-    "franka_pre_rot": (np.array([-0.675, 0.325, 0.65]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "franka_dock": (np.array([-0.675, 0.325, 0.473]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "franka_ext": (np.array([-0.675, 0.325, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "robotiq_pre": (np.array([-0.675, -0.247, 0.65]), np.array([0.0, 1.0, 0.0, 0.0])),
-    "robotiq_pre_rot": (np.array([-0.675, -0.247, 0.65]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "robotiq_dock": (np.array([-0.675, -0.247, 0.473]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-    "robotiq_ext": (np.array([-0.675, -0.247, 0.75]), np.array([-0.92387953, -0.38268343, 0.0, 0.0])),
-}
+for dx in np.linspace(-0.5, 0.5, 5):
+    for dy in np.linspace(-0.5, 0.5, 5):
+        q0 = base_q.copy()
+        q0[1] += dx  # shoulder
+        q0[3] += dy  # elbow
+        
+        # clamp to bounds
+        for i in range(7):
+            q0[i] = max(bounds[i][0], min(bounds[i][1], q0[i]))
+        
+import time
+print("Sampling 10,000 random poses...")
+start = time.time()
+best_q = None
+best_sample_cost = 1e9
 
-q0 = np.array([1.447, 0.727, 0.977, -1.907, -0.758, 2.211, 2.798])
-results = {}
+for i in range(10000):
+    q_rand = np.array([np.random.uniform(b[0], b[1]) for b in bounds])
+    cost = ik_cost(q_rand, wrist_pos, wrist_quat.as_quat())
+    if cost < best_sample_cost:
+        best_sample_cost = cost
+        best_q = q_rand
 
-for name, (tpos, tquat) in target_map.items():
-    res = minimize(ik_cost, q0, args=(tpos, tquat), method='BFGS', options={'disp': False})
-    if res.fun < 0.1:
-        print(f"'{name}': {list(res.x)},")
-        q0 = res.x
-    else:
-        print(f"FAILED {name}: cost {res.fun}")
+print(f"Best sample cost: {best_sample_cost}")
+res = minimize(ik_cost, best_q, args=(wrist_pos, wrist_quat.as_quat()), method='SLSQP', bounds=bounds, options={'disp': False})
+
+if res.fun < 0.05:
+    print(f"FOUND! Cost: {res.fun}")
+    print(f"Joint Angles: {list(res.x)}")
+else:
+    print(f"FAILED. Best Cost: {res.fun}")

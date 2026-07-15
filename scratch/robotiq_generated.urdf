@@ -1,0 +1,263 @@
+<!-- Link: robotiq_2f85_custom_adapter -->
+<link name="robotiq_2f85_custom_adapter">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/franka_adapter_male.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0.019" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><cylinder radius="0.038" length="0.002"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 -0.0415 0.01" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><box size="0.06 0.002 0.02"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0.0415 0.01" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><box size="0.06 0.002 0.02"/></geometry>
+  </visual>
+</link>
+<joint name="tool_physical_robotiq_2f85_to_robotiq_2f85_custom_adapter" type="fixed">
+  <parent link="tool_physical_robotiq_2f85"/>
+  <child link="robotiq_2f85_custom_adapter"/>
+  <origin xyz="0 0 0" rpy="3.1416 -0.0000 -1.5708"/>
+</joint>
+
+<!-- Link: robotiq_tool_connector -->
+<link name="robotiq_tool_connector">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base_mount.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base_mount.stl"/></geometry>
+  </visual>
+</link>
+<joint name="tool_physical_robotiq_2f85_to_robotiq_tool_connector" type="fixed">
+  <parent link="tool_physical_robotiq_2f85"/>
+  <child link="robotiq_tool_connector"/>
+  <origin xyz="0 0 -0.029" rpy="3.1416 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: base -->
+<link name="base">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/base.stl"/></geometry>
+  </visual>
+</link>
+<joint name="robotiq_tool_connector_to_base" type="fixed">
+  <parent link="robotiq_tool_connector"/>
+  <child link="base"/>
+  <origin xyz="0 0 0.0038" rpy="0.0000 0.0000 -2.0344"/>
+</joint>
+
+<!-- Link: right_driver -->
+<link name="right_driver">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_driver_joint" type="revolute">
+  <parent link="base"/>
+  <child link="right_driver"/>
+  <origin xyz="0 0.0306011 0.054904" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: right_coupler -->
+<link name="right_coupler">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_coupler_joint" type="revolute">
+  <parent link="right_driver"/>
+  <child link="right_coupler"/>
+  <origin xyz="0 0.0315 -0.0041" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: right_spring_link -->
+<link name="right_spring_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_spring_link_joint" type="revolute">
+  <parent link="base"/>
+  <child link="right_spring_link"/>
+  <origin xyz="0 0.0132 0.0609" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: right_follower -->
+<link name="right_follower">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_follower_joint" type="revolute">
+  <parent link="right_spring_link"/>
+  <child link="right_follower"/>
+  <origin xyz="0 0.055 0.0375" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: right_pad -->
+<link name="right_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/pad.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_follower_to_right_pad" type="fixed">
+  <parent link="right_follower"/>
+  <child link="right_pad"/>
+  <origin xyz="0 -0.0189 0.01352" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: right_silicone_pad -->
+<link name="right_silicone_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/silicone_pad.stl"/></geometry>
+  </visual>
+</link>
+<joint name="right_pad_to_right_silicone_pad" type="fixed">
+  <parent link="right_pad"/>
+  <child link="right_silicone_pad"/>
+  <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: left_driver -->
+<link name="left_driver">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/driver.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_driver_joint" type="revolute">
+  <parent link="base"/>
+  <child link="left_driver"/>
+  <origin xyz="0 -0.0306011 0.054904" rpy="0.0000 0.0000 3.1416"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_coupler -->
+<link name="left_coupler">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/coupler.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_coupler_joint" type="revolute">
+  <parent link="left_driver"/>
+  <child link="left_coupler"/>
+  <origin xyz="0 0.0315 -0.0041" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_spring_link -->
+<link name="left_spring_link">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/spring_link.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_spring_link_joint" type="revolute">
+  <parent link="base"/>
+  <child link="left_spring_link"/>
+  <origin xyz="0 -0.0132 0.0609" rpy="0.0000 0.0000 3.1416"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_follower -->
+<link name="left_follower">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl"/></geometry>
+  </visual>
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/follower.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_follower_joint" type="revolute">
+  <parent link="left_spring_link"/>
+  <child link="left_follower"/>
+  <origin xyz="0 0.055 0.0375" rpy="0.0000 0.0000 0.0000"/>
+  <axis xyz="1 0 0"/>
+  <limit lower="-10" upper="10" effort="100" velocity="1"/>
+</joint>
+
+<!-- Link: left_pad -->
+<link name="left_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/pad.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_follower_to_left_pad" type="fixed">
+  <parent link="left_follower"/>
+  <child link="left_pad"/>
+  <origin xyz="0 -0.0189 0.01352" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+
+<!-- Link: left_silicone_pad -->
+<link name="left_silicone_pad">
+  <visual>
+    <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+    <geometry><mesh filename="package://one_hand_interface/urdf/external_tools/robotiq_2f85/assets/silicone_pad.stl"/></geometry>
+  </visual>
+</link>
+<joint name="left_pad_to_left_silicone_pad" type="fixed">
+  <parent link="left_pad"/>
+  <child link="left_silicone_pad"/>
+  <origin xyz="0 0 0" rpy="0.0000 0.0000 0.0000"/>
+</joint>
+

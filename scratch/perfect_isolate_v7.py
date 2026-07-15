@@ -1,10 +1,10 @@
 import os, re
 import xml.etree.ElementTree as ET
 
-input_dir = 'src/one_hand_interface/config/tools/clean_tools'
+input_dir = 'src/one_hand_interface/config/tools'
 output_dir = 'src/one_hand_interface/config/tools/active_tools'
 
-attr_to_prefix = ['name', 'joint', 'body1', 'body2', 'tendon', 'actuator', 'objname', 'class', 'childclass', 'material', 'mesh', 'instance', 'site']
+attr_to_prefix = ['name', 'joint', 'joint1', 'joint2', 'body1', 'body2', 'tendon', 'actuator', 'objname', 'class', 'childclass', 'material', 'mesh', 'instance', 'site']
 
 for filename in os.listdir(input_dir):
     if not filename.endswith('.xml'): continue
@@ -28,11 +28,17 @@ for filename in os.listdir(input_dir):
                 mesh.attrib['name'] = base_name
             
     # 2. Prefix everything
+    materials_to_ignore = [
+        'franka_white', 'franka_off_white', 'franka_black',
+        'robotiq_gray', 'robotiq_black',
+        'shadow_dexee_metallic', 'shadow_dexee_black', 'shadow_dexee_blue',
+        'black', 'white', 'off_white', 'green', 'light_blue'
+    ]
     for elem in root.iter():
         for attr in attr_to_prefix:
             if attr in elem.attrib:
                 val = elem.attrib[attr]
-                if val == 'franka_adapter_male': continue
+                if val in ['franka_adapter_male', 'franka_black', 'franka_white', 'franka_off_white', 'robotiq_black', 'robotiq_gray', 'robotiq_metal', 'robotiq_silicone'] or val in materials_to_ignore: continue
                 if val:
                     elem.attrib[attr] = f"{prefix}{val}"
                     
@@ -50,7 +56,7 @@ for filename in os.listdir(input_dir):
     
     # --- STRIP ALL ACTUATORS, TENDONS, AND CONTACTS ---
     # Since these tools are spawned dynamically, ros2_control doesn't know about them
-    for tag in ['actuator', 'tendon', 'contact', 'light', 'headlight']:
+    for tag in ['contact', 'light', 'headlight']:
         for elem in root.findall(f".//{tag}"):
             parent_map = {c: p for p in root.iter() for c in p}
             if elem in parent_map:
@@ -64,13 +70,7 @@ for filename in os.listdir(input_dir):
             elif geom.attrib.get('material') == "white_aluminium":
                 geom.attrib['material'] = f"{prefix}metallic"
 
-    # 3. Hide root body
-    for body in root.iter('body'):
-        name = body.attrib.get('name', '')
-        if 'tool_physical_' in name:
-            body.attrib['pos'] = '0 0 -5.0'
-            body.attrib['quat'] = '1 0 0 0'
-            break
+    # 3. Retain original root body coordinates so they sit on the rack
             
     out_path = os.path.join(output_dir, filename)
     tree.write(out_path)

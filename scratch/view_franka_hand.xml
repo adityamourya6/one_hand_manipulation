@@ -1,0 +1,8 @@
+<mujoco>
+  <compiler angle="radian" meshdir="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets" autolimits="true"/>
+  <asset>
+    <!-- Define the adapter male mesh so the tool can use it -->
+    <mesh name="franka_adapter_male" file="/home/mourya/one_hand_ws/src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj" />
+  </asset>
+  <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/franka_hand.xml" />
+</mujoco>

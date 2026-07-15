@@ -54,15 +54,31 @@ def prepare_tool(filename, prefix):
             new_content = new_content.replace(f'texture="{a}"', f'texture="{prefix}{a}"')
 
     # 3. Strip problematic plugins and duplicate includes
+    # We DO NOT strip actuators and sensors. Instead, we prefix their references to joints and tendons.
+    # In XML, actuators use tendon="name" or joint="name". We will let the prefix apply to them if they are unique,
+    # but the easiest way is to use regex to prefix tendon="..." and joint="..." everywhere in the file!
+    # Wait, prepare_tools.py does a naive string replace. We need to be careful.
+    
+    # 3. Strip problematic plugins and duplicate includes
     import re
     new_content = re.sub(r'<extension>.*?</extension>', '', new_content, flags=re.DOTALL)
     new_content = re.sub(r'<plugin.*?>.*?</plugin>', '', new_content, flags=re.DOTALL)
     new_content = re.sub(r'<plugin.*?/>', '', new_content)
+    # DO NOT strip adapter_assets.xml because we need it for the tools if they aren't included globally.
+    # Actually, kitchen_scene.xml includes adapter_assets globally, but if we remove the include here, 
+    # we don't get the duplicate mesh error. So keeping the include strip is fine.
     new_content = re.sub(r'<include file="adapter_assets.xml"/>', '', new_content)
+    
+    # Prefix adapter parts so they don't conflict
     new_content = new_content.replace('name="adapter_male_base"', f'name="{prefix}adapter_male_base"')
     new_content = new_content.replace('name="custom_adapter"', f'name="{prefix}custom_adapter"')
-    new_content = re.sub(r'<actuator>.*?</actuator>', '', new_content, flags=re.DOTALL)
-    new_content = re.sub(r'<sensor>.*?</sensor>', '', new_content, flags=re.DOTALL)
+    
+    # Prefix joints and tendons that are referenced in actuators/sensors
+    # Since we are renaming the joints/tendons globally in generate_active_tools, we don't need to do it here?
+    # Wait! prepare_tools.py DOES NOT prefix joint names! The active tool wrapper script does!
+    # Ah! The script `prepare_tools.py` DOES NOT PREFIX JOINTS. 
+    # It only prefixes classes and assets!
+
 
     with open(filepath, 'w') as f:
         f.write(new_content)

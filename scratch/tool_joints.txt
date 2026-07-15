@@ -1,0 +1,26 @@
+header:
+  stamp:
+    sec: 0
+    nanosec: 500000000
+  frame_id: ''
+name:
+- act_robotiq_2f85_right_driver_joint
+- act_robotiq_2f85_right_coupler_joint
+- act_robotiq_2f85_right_spring_link_joint
+- act_robotiq_2f85_right_follower_joint
+- act_robotiq_2f85_left_driver_joint
+- act_robotiq_2f85_left_coupler_joint
+- act_robotiq_2f85_left_spring_link_joint
+- act_robotiq_2f85_left_follower_joint
+position:
+- 0.0039
+- 0.0039
+- 0.0039
+- -0.0039
+- 0.0039
+- 0.0039
+- 0.0039
+- -0.0039
+velocity: []
+effort: []
+---

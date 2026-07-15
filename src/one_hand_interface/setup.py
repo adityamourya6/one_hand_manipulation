@@ -16,7 +16,9 @@ setup(
         (os.path.join('share', package_name, 'urdf'), glob('urdf/*.xacro')),
         (os.path.join('share', package_name, 'rviz'), glob('rviz/*.rviz')),
     ] + [(os.path.join('share', package_name, root), [os.path.join(root, f) for f in files]) 
-         for root, _, files in os.walk('config')],
+         for root, _, files in os.walk('config')] + \
+        [(os.path.join('share', package_name, root), [os.path.join(root, f) for f in files]) 
+         for root, _, files in os.walk('urdf')],
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='mourya',
