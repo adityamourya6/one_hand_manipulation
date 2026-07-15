@@ -1,0 +1,49 @@
+<mujoco>
+  <compiler angle="radian" meshdir="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets"/>
+  
+  <visual>
+    <global azimuth="130" elevation="-45"/>
+  </visual>
+
+  <asset>
+    <material name="off_white" rgba="0.9 0.9 0.9 1"/>
+    <material name="black" rgba="0.2 0.2 0.2 1"/>
+    <material name="white" rgba="1 1 1 1"/>
+    <material name="spool_color" rgba="0.8 0.2 0.2 0.8"/> <!-- Red semi-transparent for testing -->
+    
+    <mesh name="hand_0" file="hand_0.obj"/>
+    <mesh name="hand_1" file="hand_1.obj"/>
+    <mesh name="hand_2" file="hand_2.obj"/>
+    <mesh name="hand_3" file="hand_3.obj"/>
+    <mesh name="hand_4" file="hand_4.obj"/>
+    <mesh name="franka_adapter_male" file="../../one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1" directional="true"/>
+    
+    <body name="hand" pos="0 0 0.1">
+      <freejoint/>
+      <!-- Hand Base Geometries -->
+      <geom mesh="hand_0" material="off_white" type="mesh"/>
+      <geom mesh="hand_1" material="black" type="mesh"/>
+      <geom mesh="hand_2" material="black" type="mesh"/>
+      <geom mesh="hand_3" material="white" type="mesh"/>
+      <geom mesh="hand_4" material="off_white" type="mesh"/>
+      
+      <!-- The Male Adapter that sticks out of the top of the hand -->
+      <!-- Since the hand base is pos 0,0,0 we place the adapter top at z=-0.01 relative to adapter base -->
+      <body name="adapter_male_base" pos="0 0 -0.01">
+        <geom type="mesh" mesh="franka_adapter_male" material="black"/>
+        
+        <!-- ============================================== -->
+        <!-- PROPOSED DYNAMIC RECTANGULAR SPOOLS -->
+        <!-- ============================================== -->
+        <!-- Left Spool: pos.y = width/2, size.y = thickness/2 -->
+        <geom type="box" size="0.03 0.002 0.01" pos="0 0.04 0.01" material="spool_color" name="left_spool"/>
+        <!-- Right Spool -->
+        <geom type="box" size="0.03 0.002 0.01" pos="0 -0.04 0.01" material="spool_color" name="right_spool"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

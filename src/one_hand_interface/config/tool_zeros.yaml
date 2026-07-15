@@ -1,0 +1,12 @@
+tool_joint_state_publisher:
+  ros__parameters:
+    source_list: []
+    zeros:
+      act_robotiq_2f85_right_driver_joint: 0.0039
+      act_robotiq_2f85_left_driver_joint: 0.0039
+      act_robotiq_2f85_right_follower_joint: 0.0192
+      act_robotiq_2f85_left_follower_joint: 0.0192
+      act_robotiq_2f85_right_spring_link_joint: 0.0090
+      act_robotiq_2f85_left_spring_link_joint: 0.0090
+      act_robotiq_2f85_right_coupler_joint: 0.0003
+      act_robotiq_2f85_left_coupler_joint: 0.0003

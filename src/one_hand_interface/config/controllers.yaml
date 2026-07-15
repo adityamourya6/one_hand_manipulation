@@ -2,11 +2,21 @@ controller_manager:
   ros__parameters:
     update_rate: 100  # Hz
 
+
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
     fer_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
+
+    fer_gripper_controller:
+      type: forward_command_controller/ForwardCommandController
+
+fer_gripper_controller:
+  ros__parameters:
+    joints:
+      - fer_finger_joint1
+    interface_name: position
 
 fer_arm_controller:
   ros__parameters:
@@ -23,3 +33,26 @@ fer_arm_controller:
       - fer_joint5
       - fer_joint6
       - fer_joint7
+    constraints:
+      goal_time: 10.0
+      stopped_velocity_tolerance: 1.0
+      fer_joint1:
+        goal: 1.0
+      fer_joint2:
+        goal: 1.0
+      fer_joint3:
+        goal: 1.0
+      fer_joint4:
+        goal: 1.0
+      fer_joint5:
+        goal: 1.0
+      fer_joint6:
+        goal: 1.0
+      fer_joint7:
+        goal: 1.0
+
+/**:
+  ros__parameters:
+    mujoco_plugins:
+      weld_plugin:
+        type: mujoco_ros2_control_plugins/WeldTogglePlugin

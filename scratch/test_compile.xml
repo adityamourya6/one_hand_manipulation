@@ -1,0 +1,4 @@
+<mujoco>
+    <include file="../src/one_hand_interface/config/panda_bare.xml"/>
+    <include file="../src/one_hand_interface/config/tools/robotiq_2f85.xml"/>
+</mujoco>

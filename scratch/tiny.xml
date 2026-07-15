@@ -1,0 +1,15 @@
+<mujoco>
+  <worldbody>
+    <body name="b1" pos="0 0 1">
+      <freejoint/>
+      <geom type="sphere" size="0.1"/>
+    </body>
+    <body name="b2" pos="1 0 0">
+      <freejoint/>
+      <geom type="sphere" size="0.1"/>
+    </body>
+  </worldbody>
+  <equality>
+    <weld name="w" body1="b1" body2="b2"/>
+  </equality>
+</mujoco>

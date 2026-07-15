@@ -1,0 +1,60 @@
+Sat Jun 27 14:02:43 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Sat Jun 27 14:11:47 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Sat Jun 27 14:31:00 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Sat Jun 27 14:35:30 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Tue Jun 30 16:17:55 2026
+WARNING: Nan, Inf or huge value in QACC at DOF 239. The simulation is unstable. Time = 0.7420.
+
+Tue Jun 30 20:49:18 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Fri Jul  3 21:45:16 2026
+ERROR: mj_makeConstraint: ne mis-allocation: found ne=61 but allocated 55
+
+Sat Jul  4 12:24:08 2026
+ERROR: mj_makeConstraint: ne mis-allocation: found ne=61 but allocated 55
+
+Sat Jul  4 23:17:44 2026
+WARNING: Nan, Inf or huge value in QACC at DOF 136. The simulation is unstable. Time = 5.1580.
+
+Sun Jul  5 13:37:49 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Sun Jul  5 13:54:10 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Wed Jul  8 22:53:04 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Wed Jul  8 23:00:45 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Wed Jul  8 23:01:45 2026
+ERROR: mj_makeConstraint: ne mis-allocation: found ne=24 but allocated 18
+
+Wed Jul  8 23:07:12 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Wed Jul  8 23:17:52 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Wed Jul  8 23:47:17 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Thu Jul  9 00:27:18 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Mon Jul 13 09:56:01 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+
+Mon Jul 13 10:10:24 2026
+WARNING: Nan, Inf or huge value in CTRL at ACTUATOR 7. The simulation is unstable. Time = 0.0000.
+

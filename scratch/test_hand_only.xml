@@ -1,0 +1,13 @@
+<mujoco>
+    <compiler angle="radian"/>
+    <asset>
+        <mesh name="hand_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj"/>
+        <mesh name="hand_3" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj"/>
+    </asset>
+    <worldbody>
+        <body name="hand" pos="0 0 0" euler="0 0 0">
+            <geom type="mesh" mesh="hand_0"/>
+            <geom type="mesh" mesh="hand_3"/>
+        </body>
+    </worldbody>
+</mujoco>

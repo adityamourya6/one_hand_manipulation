@@ -1,0 +1,72 @@
+<mujoco model="mating_test">
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/panda.xml" />
+
+    <compiler inertiagrouprange="0 5" />
+    <size memory="200M" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1" />
+    </visual>
+
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/adapter_assets.xml" />
+
+    <asset>
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+        <material name="wood_table" rgba="0.6 0.4 0.2 1" roughness="0.8" />
+    </asset>
+
+    <worldbody>
+        <light name="main_ceiling_light" directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="0 0 3" dir="0 0 -1" castshadow="true" />
+
+        <geom name="floor" pos="0 0 -0.85" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1" />
+        <geom name="pedestal" pos="-0.25 0 -0.225" size="0.1 0.1 0.625" type="box" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1" />
+
+        <body name="clean_tools_table" pos="3.0 3.0 -0.375">
+            <geom type="box" size="0.2 0.8 0.475" material="wood_table" contype="1" conaffinity="1" />
+        </body>
+    </worldbody>
+
+    <!-- Tools -->
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/franka_hand.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/robotiq_2f85.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/cobot_pump.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/power_drill.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/shadow_dexee.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/allegro_hand.xml" />
+    <include file="/home/mourya/one_hand_ws/src/one_hand_interface/config/tools/active_tools/shadow_dex_ee.xml" />
+
+  <equality>
+    <weld name="tool_to_table_clean_franka_hand" body1="clean_tools_table" body2="act_franka_hand_tool_physical_franka_hand" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_robotiq_2f85" body1="clean_tools_table" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_cobot_pump" body1="clean_tools_table" body2="act_cobot_pump_tool_physical_cobot_pump" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_power_drill" body1="clean_tools_table" body2="act_power_drill_tool_physical_power_drill" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_shadow_dexee" body1="clean_tools_table" body2="act_shadow_dexee_tool_physical_shadow_dexee" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_allegro_hand" body1="clean_tools_table" body2="act_allegro_hand_tool_physical_allegro_hand" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+
+    <weld name="tool_to_table_clean_shadow_dex_ee" body1="clean_tools_table" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" active="true" solimp="0.99 0.99 0.01" solref="0.005 1" />
+    <weld name="robot_to_tool_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 1 0 0 0" active="false" solimp="0.99 0.99 0.01" solref="0.005 1" />
+  </equality>
+
+  <contact>
+    <exclude body1="link7" body2="act_franka_hand_tool_physical_franka_hand" />
+    <exclude body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" />
+    <exclude body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" />
+    <exclude body1="link7" body2="act_power_drill_tool_physical_power_drill" />
+    <exclude body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" />
+    <exclude body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" />
+    <exclude body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" />
+  </contact>
+
+</mujoco>

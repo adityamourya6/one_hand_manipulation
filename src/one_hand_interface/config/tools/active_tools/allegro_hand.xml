@@ -1,0 +1,286 @@
+<mujoco model="allegro_right">
+  
+
+  <option cone="elliptic" impratio="10" />
+
+  <default>
+    <default class="act_allegro_hand_allegro_right">
+      <joint axis="0 1 0" damping=".1" />
+      <position kp="1" />
+      <geom density="800" />
+
+      <default class="act_allegro_hand_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" material="act_allegro_hand_black" />
+        <default class="act_allegro_hand_palm_visual">
+          <geom mesh="act_allegro_hand_base_link" />
+        </default>
+        <default class="act_allegro_hand_base_visual">
+          <geom mesh="act_allegro_hand_link_0.0" />
+        </default>
+        <default class="act_allegro_hand_proximal_visual">
+          <geom mesh="act_allegro_hand_link_1.0" />
+        </default>
+        <default class="act_allegro_hand_medial_visual">
+          <geom mesh="act_allegro_hand_link_2.0" />
+        </default>
+        <default class="act_allegro_hand_distal_visual">
+          <geom mesh="act_allegro_hand_link_3.0" />
+        </default>
+        <default class="act_allegro_hand_fingertip_visual">
+          <geom pos="0 0 0.0267" material="act_allegro_hand_white" mesh="act_allegro_hand_link_3.0_tip" />
+        </default>
+        <default class="act_allegro_hand_thumbtip_visual">
+          <geom pos="0 0 0.0423" material="act_allegro_hand_white" mesh="act_allegro_hand_link_15.0_tip" />
+        </default>
+      </default>
+
+      <default class="act_allegro_hand_collision">
+        <geom group="3" type="box" mass="0" />
+        <default class="act_allegro_hand_palm_collision">
+          <geom size="0.0204 0.0565 0.0475" pos="-0.0093 0 -0.0475" />
+        </default>
+        <default class="act_allegro_hand_base_collision">
+          <geom size="0.0098 0.01375 0.0082" pos="0 0 0.0082" />
+          <default class="act_allegro_hand_thumb_base_collision">
+            <geom size="0.0179 0.017 0.02275" pos="-0.0179 0.009 0.0145" />
+          </default>
+        </default>
+        <default class="act_allegro_hand_proximal_collision">
+          <geom size="0.0098 0.01375 0.027" pos="0 0 0.027" />
+          <default class="act_allegro_hand_thumb_proximal_collision">
+            <geom size="0.0098 0.01375 0.00885" pos="0 0 0.00885" />
+          </default>
+        </default>
+        <default class="act_allegro_hand_medial_collision">
+          <geom size="0.0098 0.01375 0.0192" pos="0 0 0.0192" />
+          <default class="act_allegro_hand_thumb_medial_collision">
+            <geom size="0.0098 0.01375 0.0257" pos="0 0 0.0257" />
+          </default>
+        </default>
+        <default class="act_allegro_hand_distal_collision">
+          <geom size="0.0098 0.01375 0.008" pos="0 0 0.008" />
+          <default class="act_allegro_hand_thumb_distal_collision">
+            <geom size="0.0098 0.01375 0.0157" pos="0 0 0.0157" />
+          </default>
+        </default>
+        <default class="act_allegro_hand_fingertip_collision">
+          <geom type="capsule" size="0.012 0.01" pos="0 0 0.019" />
+          <default class="act_allegro_hand_thumbtip_collision">
+            <geom type="capsule" size="0.012 0.008" pos="0 0 0.035" />
+          </default>
+        </default>
+      </default>
+
+      <default class="act_allegro_hand_base">
+        <joint axis="0 0 1" range="-0.47 0.47" />
+        <position ctrlrange="-0.47 0.47" />
+      </default>
+      <default class="act_allegro_hand_proximal">
+        <joint range="-0.196 1.61" />
+        <position ctrlrange="-0.196 1.61" />
+      </default>
+      <default class="act_allegro_hand_medial">
+        <joint range="-0.174 1.709" />
+        <position ctrlrange="-0.174 1.709" />
+      </default>
+      <default class="act_allegro_hand_distal">
+        <joint range="-0.227 1.618" />
+        <position ctrlrange="-0.227 1.618" />
+      </default>
+      <default class="act_allegro_hand_thumb_base">
+        <joint axis="-1 0 0" range="0.263 1.396" />
+        <position ctrlrange="0.263 1.396" />
+      </default>
+      <default class="act_allegro_hand_thumb_proximal">
+        <joint axis="0 0 1" range="-0.105 1.163" />
+        <position ctrlrange="-0.105 1.163" />
+      </default>
+      <default class="act_allegro_hand_thumb_medial">
+        <joint range="-0.189 1.644" />
+        <position ctrlrange="-0.189 1.644" />
+      </default>
+      <default class="act_allegro_hand_thumb_distal">
+        <joint range="-0.162 1.719" />
+        <position ctrlrange="-0.162 1.719" />
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="act_allegro_hand_franka_white" rgba="1 1 1 1" />
+    <material name="act_allegro_hand_franka_off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material name="act_allegro_hand_franka_black" rgba="0.25 0.25 0.25 1" />
+    <mesh name="act_allegro_hand_franka_hand_c" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand.stl" />
+    <mesh name="act_allegro_hand_franka_hand_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj" />
+    <mesh name="act_allegro_hand_franka_hand_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_1.obj" />
+    <mesh name="act_allegro_hand_franka_hand_2" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_2.obj" />
+    <mesh name="act_allegro_hand_franka_hand_3" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj" />
+    <mesh name="act_allegro_hand_franka_hand_4" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_4.obj" />
+    <material name="act_allegro_hand_black" rgba="0.2 0.2 0.2 1" />
+    <material name="act_allegro_hand_white" rgba="0.9 0.9 0.9 1" />
+
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/base_link.stl" name="act_allegro_hand_base_link" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_0.0.stl" name="act_allegro_hand_link_0.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_1.0.stl" name="act_allegro_hand_link_1.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_2.0.stl" name="act_allegro_hand_link_2.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_3.0.stl" name="act_allegro_hand_link_3.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_3.0_tip.stl" name="act_allegro_hand_link_3.0_tip" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_12.0_right.stl" name="act_allegro_hand_link_12.0_right" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_13.0.stl" name="act_allegro_hand_link_13.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_14.0.stl" name="act_allegro_hand_link_14.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_15.0.stl" name="act_allegro_hand_link_15.0" />
+    <mesh file="/home/mourya/one_hand_ws/src/mujoco_menagerie/wonik_allegro/assets/link_15.0_tip.stl" name="act_allegro_hand_link_15.0_tip" />
+    </asset>
+
+  <worldbody>
+    <body name="act_allegro_hand_tool_physical_allegro_hand" pos="3.0 3.47 0.15" quat="0 0 0.707107 0.707107" childclass="act_allegro_hand_allegro_right">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+      <freejoint />
+      <inertial mass="2.5" pos="0 0 -0.12" diaginertia="0.02 0.02 0.01" />
+
+      
+      <geom type="cylinder" size="0.015 0.04" pos="0 0 -0.059" material="act_allegro_hand_franka_black" contype="1" conaffinity="1" />
+
+      
+      
+      
+      
+      <body name="act_allegro_hand_allegro_hand_tool_connector" pos="-0.0093 0 -0.194">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+        
+        <body name="act_allegro_hand_palm" quat="0 0 1 0" childclass="act_allegro_hand_allegro_right">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                  
+                  <geom class="act_allegro_hand_palm_visual" mesh="act_allegro_hand_base_link" />
+                  <geom class="act_allegro_hand_palm_collision" />
+                  
+                  <body name="act_allegro_hand_ff_base" pos="0 0.0435 -0.001542" quat="0.999048 -0.0436194 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                    <joint name="act_allegro_hand_ffj0" class="act_allegro_hand_base" />
+                    <geom class="act_allegro_hand_base_visual" />
+                    <geom class="act_allegro_hand_base_collision" />
+                    <body name="act_allegro_hand_ff_proximal" pos="0 0 0.0164">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                      <joint name="act_allegro_hand_ffj1" class="act_allegro_hand_proximal" />
+                      <geom class="act_allegro_hand_proximal_visual" />
+                      <geom class="act_allegro_hand_proximal_collision" />
+                      <body name="act_allegro_hand_ff_medial" pos="0 0 0.054">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <joint name="act_allegro_hand_ffj2" class="act_allegro_hand_medial" />
+                        <geom class="act_allegro_hand_medial_visual" />
+                        <geom class="act_allegro_hand_medial_collision" />
+                        <body name="act_allegro_hand_ff_distal" pos="0 0 0.0384">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <joint name="act_allegro_hand_ffj3" class="act_allegro_hand_distal" />
+                          <geom class="act_allegro_hand_distal_visual" />
+                          <geom class="act_allegro_hand_distal_collision" />
+                          <body name="act_allegro_hand_ff_tip">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <geom class="act_allegro_hand_fingertip_visual" />
+                            <geom class="act_allegro_hand_fingertip_collision" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  
+                  <body name="act_allegro_hand_mf_base" pos="0 0 0.0007">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                    <joint name="act_allegro_hand_mfj0" class="act_allegro_hand_base" />
+                    <geom class="act_allegro_hand_base_visual" />
+                    <geom class="act_allegro_hand_base_collision" />
+                    <body name="act_allegro_hand_mf_proximal" pos="0 0 0.0164">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                      <joint name="act_allegro_hand_mfj1" class="act_allegro_hand_proximal" />
+                      <geom class="act_allegro_hand_proximal_visual" />
+                      <geom class="act_allegro_hand_proximal_collision" />
+                      <body name="act_allegro_hand_mf_medial" pos="0 0 0.054">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <joint name="act_allegro_hand_mfj2" class="act_allegro_hand_medial" />
+                        <geom class="act_allegro_hand_medial_visual" />
+                        <geom class="act_allegro_hand_medial_collision" />
+                        <body name="act_allegro_hand_mf_distal" pos="0 0 0.0384">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <joint name="act_allegro_hand_mfj3" class="act_allegro_hand_distal" />
+                          <geom class="act_allegro_hand_distal_visual" />
+                          <geom class="act_allegro_hand_distal_collision" />
+                          <body name="act_allegro_hand_mf_tip">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <geom class="act_allegro_hand_fingertip_visual" />
+                            <geom class="act_allegro_hand_fingertip_collision" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  
+                  <body name="act_allegro_hand_rf_base" pos="0 -0.0435 -0.001542" quat="0.999048 0.0436194 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                    <joint name="act_allegro_hand_rfj0" class="act_allegro_hand_base" />
+                    <geom class="act_allegro_hand_base_visual" />
+                    <geom class="act_allegro_hand_base_collision" />
+                    <body name="act_allegro_hand_rf_proximal" pos="0 0 0.0164">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                      <joint name="act_allegro_hand_rfj1" class="act_allegro_hand_proximal" />
+                      <geom class="act_allegro_hand_proximal_visual" />
+                      <geom class="act_allegro_hand_proximal_collision" />
+                      <body name="act_allegro_hand_rf_medial" pos="0 0 0.054">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <joint name="act_allegro_hand_rfj2" class="act_allegro_hand_medial" />
+                        <geom class="act_allegro_hand_medial_visual" />
+                        <geom class="act_allegro_hand_medial_collision" />
+                        <body name="act_allegro_hand_rf_distal" pos="0 0 0.0384">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <joint name="act_allegro_hand_rfj3" class="act_allegro_hand_distal" />
+                          <geom class="act_allegro_hand_distal_visual" />
+                          <geom class="act_allegro_hand_distal_collision" />
+                          <body name="act_allegro_hand_rf_tip">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <geom class="act_allegro_hand_fingertip_visual" />
+                            <geom class="act_allegro_hand_fingertip_collision" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  
+                  <body name="act_allegro_hand_th_base" pos="-0.0182 0.019333 -0.045987" quat="0.477714 -0.521334 -0.521334 -0.477714">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                    <joint name="act_allegro_hand_thj0" class="act_allegro_hand_thumb_base" />
+                    <geom class="act_allegro_hand_visual" mesh="act_allegro_hand_link_12.0_right" />
+                    <geom class="act_allegro_hand_thumb_base_collision" />
+                    <body name="act_allegro_hand_th_proximal" pos="-0.027 0.005 0.0399">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                      <joint name="act_allegro_hand_thj1" class="act_allegro_hand_thumb_proximal" />
+                      <geom class="act_allegro_hand_visual" mesh="act_allegro_hand_link_13.0" />
+                      <geom class="act_allegro_hand_thumb_proximal_collision" />
+                      <body name="act_allegro_hand_th_medial" pos="0 0 0.0177">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                        <joint name="act_allegro_hand_thj2" class="act_allegro_hand_thumb_medial" />
+                        <geom class="act_allegro_hand_visual" mesh="act_allegro_hand_link_14.0" />
+                        <geom class="act_allegro_hand_thumb_medial_collision" />
+                        <body name="act_allegro_hand_th_distal" pos="0 0 0.0514">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                          <joint name="act_allegro_hand_thj3" class="act_allegro_hand_thumb_distal" />
+                          <geom class="act_allegro_hand_visual" mesh="act_allegro_hand_link_15.0" />
+                          <geom class="act_allegro_hand_thumb_distal_collision" />
+                          <body name="act_allegro_hand_th_tip">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" />
+                            <geom class="act_allegro_hand_thumbtip_visual" />
+                            <geom class="act_allegro_hand_thumbtip_collision" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+        </body>
+      <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0" pos="0 0 0" quat="0 1 0 0" />
+        <geom type="mesh" mesh="franka_adapter_male" material="act_allegro_hand_franka_black" contype="0" conaffinity="0" group="2" pos="0 0 0" quat="0 1 0 0" />
+        <geom type="cylinder" size="0.038 0.001" pos="0 0 -0.019" material="act_allegro_hand_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 -0.01" material="act_allegro_hand_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+        <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 -0.01" material="act_allegro_hand_franka_black" contype="0" conaffinity="0" group="2" quat="0 1 0 0" />
+      </body>
+  </worldbody>
+
+  </mujoco>

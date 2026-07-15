@@ -1,0 +1,17 @@
+<mujoco>
+  <asset>
+    <mesh name="adapter" file="../src/one_hand_interface/urdf/external_tools/franka_adapter_male_final.obj"/>
+    <material name="black" rgba="0.2 0.2 0.2 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1"/>
+    <light pos="0 1 1" dir="0 -1 -1"/>
+    <light pos="0 -1 1" dir="0 1 -1"/>
+    <body name="adapter" pos="0 0 0">
+      <geom type="mesh" mesh="adapter" material="black"/>
+      <geom type="cylinder" size="0.038 0.001" pos="0 0 0.019" material="black"/>
+      <geom type="box" size="0.03 0.001 0.01" pos="0 -0.0415 0.01" material="black"/>
+      <geom type="box" size="0.03 0.001 0.01" pos="0 0.0415 0.01" material="black"/>
+    </body>
+  </worldbody>
+</mujoco>

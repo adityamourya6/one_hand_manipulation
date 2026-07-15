@@ -1,0 +1,12 @@
+
+<mujoco>
+    <include file="src/one_hand_interface/config/panda.xml"/>
+    <include file="src/one_hand_interface/config/tools/adapter_assets.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/franka_hand.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/robotiq_2f85.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/cobot_pump.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/power_drill.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/shadow_dexee.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/allegro_hand.xml"/>
+    <include file="src/one_hand_interface/config/tools/active_tools/shadow_dex_ee.xml"/>
+</mujoco>

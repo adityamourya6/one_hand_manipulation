@@ -1,0 +1,5 @@
+string weld_name
+bool active
+---
+bool success
+string status_message

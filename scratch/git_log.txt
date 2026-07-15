@@ -1,0 +1,376 @@
+commit bdd836f6544e390562866d79546edcd7c05ac68c
+Author: mourya <mourya@example.com>
+Date:   Thu Jul 2 00:00:01 2026 +0530
+
+    Save working state: adapter test, tool fixes, and mating tests
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index 564921c..6698f5c 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -69,11 +69,7 @@ def launch_setup(context, *args, **kwargs):
+     )
+ 
+     # Controller spawners
+-    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller", "fer_gripper_controller"]
+-    
+-    # Do not spawn the gripper controller if we are running the bare adapter test
+-    if adapter_test.lower() in ("true", "1", "yes"):
+-        controllers_to_spawn.remove("fer_gripper_controller")
++    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller"]
+         
+     for controller in controllers_to_spawn:
+         nodes.append(
+
+commit 8d9a5263380e5564f7ac164ae2cf89077e631172
+Author: mourya <mourya@example.com>
+Date:   Sat Jun 27 20:17:53 2026 +0530
+
+    Fix lighting blowout and shift spools down to align with side planes
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index 005edf0..564921c 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -1,7 +1,7 @@
+ import os
+ import launch
+ from launch import LaunchDescription
+-from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription
++from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription, SetEnvironmentVariable
+ from launch.launch_description_sources import PythonLaunchDescriptionSource
+ from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+ from launch_ros.actions import Node
+@@ -126,6 +126,7 @@ def launch_setup(context, *args, **kwargs):
+ def generate_launch_description():
+     return LaunchDescription(
+         [
++            SetEnvironmentVariable("LD_PRELOAD", "/home/mourya/one_hand_ws/scratch/libfastrtps_shim.so"),
+             DeclareLaunchArgument(
+                 "rviz", default_value="true", description="Start RViz2 automatically with this launch file."
+             ),
+
+commit 8cbd69fc3b897afc96ed32be003c355664754329
+Author: mourya <mourya@example.com>
+Date:   Thu Jun 25 02:42:09 2026 +0530
+
+    feat: configure all end-effector tools with perfectly flushed custom male adapters
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index 0ea9914..005edf0 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -14,9 +14,13 @@ def launch_setup(context, *args, **kwargs):
+     pkg_share = FindPackageShare("one_hand_interface")
+     pkg_share_dir = get_package_share_directory("one_hand_interface")
+ 
+-    # Select scene file based on collision_test argument
++    # Select scene file based on launch arguments
+     collision_test = LaunchConfiguration("collision_test").perform(context)
+-    if collision_test.lower() in ("true", "1", "yes"):
++    adapter_test = LaunchConfiguration("adapter_test").perform(context)
++    
++    if adapter_test.lower() in ("true", "1", "yes"):
++        scene_file = os.path.join(pkg_share_dir, "config", "kitchen_scene_adapter_test.xml")
++    elif collision_test.lower() in ("true", "1", "yes"):
+         scene_file = os.path.join(pkg_share_dir, "config", "kitchen_scene_collision_test.xml")
+     else:
+         scene_file = os.path.join(pkg_share_dir, "config", "kitchen_scene.xml")
+@@ -66,6 +70,11 @@ def launch_setup(context, *args, **kwargs):
+ 
+     # Controller spawners
+     controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller", "fer_gripper_controller"]
++    
++    # Do not spawn the gripper controller if we are running the bare adapter test
++    if adapter_test.lower() in ("true", "1", "yes"):
++        controllers_to_spawn.remove("fer_gripper_controller")
++        
+     for controller in controllers_to_spawn:
+         nodes.append(
+             Node(
+@@ -124,6 +133,10 @@ def generate_launch_description():
+                 "collision_test", default_value="false",
+                 description="Launch with a 10kg falling box above the robot arm to verify rigid body collisions."
+             ),
++            DeclareLaunchArgument(
++                "adapter_test", default_value="false",
++                description="Launch an isolated testing environment with only the bare robot arm and the new adapter."
++            ),
+             OpaqueFunction(function=launch_setup),
+         ]
+     )
+
+commit baccdb4424e7060579eb497fd1ec0f33033fc250
+Author: mourya <mourya@example.com>
+Date:   Mon Jun 22 10:08:21 2026 +0530
+
+    Obstacle tested and verified
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index d747341..0ea9914 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -1,12 +1,14 @@
+ import os
+ import launch
+ from launch import LaunchDescription
+-from launch.actions import DeclareLaunchArgument, OpaqueFunction
++from launch.actions import DeclareLaunchArgument, OpaqueFunction, IncludeLaunchDescription
++from launch.launch_description_sources import PythonLaunchDescriptionSource
+ from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+ from launch_ros.actions import Node
+ from launch_ros.parameter_descriptions import ParameterValue, ParameterFile
+ from launch_ros.substitutions import FindPackageShare
+ from ament_index_python.packages import get_package_share_directory
++from moveit_configs_utils import MoveItConfigsBuilder
+ 
+ def launch_setup(context, *args, **kwargs):
+     pkg_share = FindPackageShare("one_hand_interface")
+@@ -74,8 +76,25 @@ def launch_setup(context, *args, **kwargs):
+             )
+         )
+ 
++    # Include MoveIt move_group
++    moveit_config_share = get_package_share_directory("one_hand_moveit_config")
++    nodes.append(
++        IncludeLaunchDescription(
++            PythonLaunchDescriptionSource(
++                os.path.join(moveit_config_share, "launch", "move_group.launch.py")
++            ),
++            launch_arguments={'use_sim_time': 'true'}.items()
++        )
++    )
++
+     rviz_config_file = PathJoinSubstitution([pkg_share, "rviz", "view_robot.rviz"])
+ 
++    moveit_config = (
++        MoveItConfigsBuilder("fer", package_name="one_hand_moveit_config")
++        .robot_description(file_path="config/fer.urdf.xacro")
++        .to_moveit_configs()
++    )
++
+     # RViz node
+     nodes.append(
+         Node(
+@@ -84,6 +103,11 @@ def launch_setup(context, *args, **kwargs):
+             name="rviz2",
+             output="log",
+             arguments=["-d", rviz_config_file],
++            parameters=[
++                moveit_config.robot_description_semantic,
++                moveit_config.robot_description_kinematics,
++                {"use_sim_time": True}
++            ],
+             condition=launch.conditions.IfCondition(LaunchConfiguration("rviz")),
+         )
+     )
+
+commit 9fcf7c6a3e2897aa5245f2f57a14cb7e8abd0b9c
+Author: mourya <mourya@example.com>
+Date:   Sun Jun 21 19:20:53 2026 +0530
+
+    fix: move collision test box to on-demand launch mode
+    
+    - Remove heavy_collision_test body from kitchen_scene.xml (clean normal launch)
+    - Add kitchen_scene_collision_test.xml with 10kg red box above robot arm
+    - Add collision_test:=true launch arg to sim.launch.py to swap scene on demand
+    - Update implementation_plan.md with correct on-demand command
+    - Normal launch: ros2 launch one_hand_interface sim.launch.py
+    - Collision test: ros2 launch one_hand_interface sim.launch.py collision_test:=true
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index 3cb5b80..d747341 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -6,9 +6,18 @@ from launch.substitutions import Command, FindExecutable, LaunchConfiguration, P
+ from launch_ros.actions import Node
+ from launch_ros.parameter_descriptions import ParameterValue, ParameterFile
+ from launch_ros.substitutions import FindPackageShare
++from ament_index_python.packages import get_package_share_directory
+ 
+ def launch_setup(context, *args, **kwargs):
+     pkg_share = FindPackageShare("one_hand_interface")
++    pkg_share_dir = get_package_share_directory("one_hand_interface")
++
++    # Select scene file based on collision_test argument
++    collision_test = LaunchConfiguration("collision_test").perform(context)
++    if collision_test.lower() in ("true", "1", "yes"):
++        scene_file = os.path.join(pkg_share_dir, "config", "kitchen_scene_collision_test.xml")
++    else:
++        scene_file = os.path.join(pkg_share_dir, "config", "kitchen_scene.xml")
+ 
+     robot_description_content = Command(
+         [
+@@ -44,6 +53,7 @@ def launch_setup(context, *args, **kwargs):
+             parameters=[
+                 robot_description,
+                 {"use_sim_time": True},
++                {"mujoco_model": scene_file},
+                 ParameterFile(parameters_file),
+             ],
+             remappings=[
+@@ -86,6 +96,10 @@ def generate_launch_description():
+             DeclareLaunchArgument(
+                 "rviz", default_value="true", description="Start RViz2 automatically with this launch file."
+             ),
++            DeclareLaunchArgument(
++                "collision_test", default_value="false",
++                description="Launch with a 10kg falling box above the robot arm to verify rigid body collisions."
++            ),
+             OpaqueFunction(function=launch_setup),
+         ]
+     )
+
+commit 728c4ea269804ba5c94d9ff7d5bf55e1dd85659b
+Author: mourya <mourya@example.com>
+Date:   Sat Jun 20 21:43:02 2026 +0530
+
+    Phase 2: added RViz visualization to sim launch
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index 46813de..3cb5b80 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -1,5 +1,5 @@
+ import os
+-
++import launch
+ from launch import LaunchDescription
+ from launch.actions import DeclareLaunchArgument, OpaqueFunction
+ from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+@@ -64,11 +64,28 @@ def launch_setup(context, *args, **kwargs):
+             )
+         )
+ 
++    rviz_config_file = PathJoinSubstitution([pkg_share, "rviz", "view_robot.rviz"])
++
++    # RViz node
++    nodes.append(
++        Node(
++            package="rviz2",
++            executable="rviz2",
++            name="rviz2",
++            output="log",
++            arguments=["-d", rviz_config_file],
++            condition=launch.conditions.IfCondition(LaunchConfiguration("rviz")),
++        )
++    )
++
+     return nodes
+ 
+ def generate_launch_description():
+     return LaunchDescription(
+         [
++            DeclareLaunchArgument(
++                "rviz", default_value="true", description="Start RViz2 automatically with this launch file."
++            ),
+             OpaqueFunction(function=launch_setup),
+         ]
+     )
+
+commit ddc066a864a0c6cf9eec7cbac735598645158835
+Author: mourya <mourya@example.com>
+Date:   Sat Jun 20 14:37:20 2026 +0530
+
+    Phase 1.5: integrated robosuite table and high-fidelity scanned objects
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+index d8c174f..46813de 100644
+--- a/src/one_hand_interface/launch/sim.launch.py
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -53,7 +53,7 @@ def launch_setup(context, *args, **kwargs):
+     )
+ 
+     # Controller spawners
+-    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller"]
++    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller", "fer_gripper_controller"]
+     for controller in controllers_to_spawn:
+         nodes.append(
+             Node(
+
+commit c8717b68c1ec8103187c456702be842b887b9a81
+Author: mourya <mourya@example.com>
+Date:   Sat Jun 20 11:23:50 2026 +0530
+
+    Phase 1: Initialized MuJoCo ros2_control simulation for Franka arm
+
+diff --git a/src/one_hand_interface/launch/sim.launch.py b/src/one_hand_interface/launch/sim.launch.py
+new file mode 100644
+index 0000000..d8c174f
+--- /dev/null
++++ b/src/one_hand_interface/launch/sim.launch.py
+@@ -0,0 +1,74 @@
++import os
++
++from launch import LaunchDescription
++from launch.actions import DeclareLaunchArgument, OpaqueFunction
++from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
++from launch_ros.actions import Node
++from launch_ros.parameter_descriptions import ParameterValue, ParameterFile
++from launch_ros.substitutions import FindPackageShare
++
++def launch_setup(context, *args, **kwargs):
++    pkg_share = FindPackageShare("one_hand_interface")
++
++    robot_description_content = Command(
++        [
++            PathJoinSubstitution([FindExecutable(name="xacro")]),
++            " ",
++            PathJoinSubstitution([pkg_share, "urdf", "panda_mujoco.urdf.xacro"]),
++        ]
++    )
++    robot_description_str = robot_description_content.perform(context)
++    robot_description = {"robot_description": ParameterValue(value=robot_description_str, value_type=str)}
++
++    parameters_file = PathJoinSubstitution([pkg_share, "config", "controllers.yaml"])
++
++    nodes = []
++
++    # Robot state publisher
++    nodes.append(
++        Node(
++            package="robot_state_publisher",
++            executable="robot_state_publisher",
++            output="both",
++            parameters=[robot_description, {"use_sim_time": True}],
++        )
++    )
++
++    # ros2_control node with MuJoCo
++    nodes.append(
++        Node(
++            package="mujoco_ros2_control",
++            executable="ros2_control_node",
++            emulate_tty=True,
++            output="both",
++            parameters=[
++                robot_description,
++                {"use_sim_time": True},
++                ParameterFile(parameters_file),
++            ],
++            remappings=[
++                ("~/robot_description", "/robot_description"),
++            ]
++        )
++    )
++
++    # Controller spawners
++    controllers_to_spawn = ["joint_state_broadcaster", "fer_arm_controller"]
++    for controller in controllers_to_spawn:
++        nodes.append(
++            Node(
++                package="controller_manager",
++                executable="spawner",
++                arguments=[controller],
++                output="both",
++            )
++        )
++
++    return nodes
++
++def generate_launch_description():
++    return LaunchDescription(
++        [
++            OpaqueFunction(function=launch_setup),
++        ]
++    )

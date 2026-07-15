@@ -1,0 +1,37 @@
+<mujoco>
+  <compiler angle="radian" meshdir="../src/mujoco_menagerie/franka_emika_panda/assets"/>
+  
+  <visual>
+    <global azimuth="130" elevation="-45"/>
+  </visual>
+
+  <asset>
+    <material name="white" rgba="1 1 1 1"/>
+    <material name="dark_grey" rgba="0.2 0.2 0.2 1"/>
+    
+    <mesh name="link7_0" file="link7_0.obj"/>
+    <mesh name="link7_1" file="link7_1.obj"/>
+    <mesh name="link7_2" file="link7_2.obj"/>
+    <mesh name="link7_3" file="link7_3.obj"/>
+    <mesh name="link7_4" file="link7_4.obj"/>
+    <mesh name="link7_5" file="link7_5.obj"/>
+    <mesh name="link7_6" file="link7_6.obj"/>
+    <mesh name="link7_7" file="link7_7.obj"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 1" dir="0 0 -1" directional="true"/>
+    
+    <!-- We place link7 at the origin, with its native 90-deg X rotation to see how it connects -->
+    <body name="link7" pos="0 0 0" quat="1 1 0 0">
+      <geom mesh="link7_0" material="white" type="mesh"/>
+      <geom mesh="link7_1" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_2" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_3" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_4" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_5" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_6" material="dark_grey" type="mesh"/>
+      <geom mesh="link7_7" material="white" type="mesh"/>
+    </body>
+  </worldbody>
+</mujoco>

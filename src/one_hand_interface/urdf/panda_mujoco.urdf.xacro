@@ -4,6 +4,13 @@
   <!-- Include the base Franka description but without ros2_control to avoid conflicts -->
   <!-- Note: we use fer (Franka Emika Robot) instead of panda because in version 2.7.0 
        the original Panda is called fer. -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <origin xyz="-0.25 0 0.40" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="base"/>
+  </joint>
+  <xacro:arg name="hand" default="false"/>
   <xacro:include filename="$(find franka_description)/robots/fer/fer.urdf.xacro" />
   
   <!-- Add our own ros2_control configuration for mujoco_ros2_control -->
@@ -13,31 +20,26 @@
       <param name="mujoco_model">$(find one_hand_interface)/config/kitchen_scene.xml</param>
     </hardware>
 
-    <xacro:macro name="configure_joint" params="joint_name">
+    <xacro:macro name="configure_joint" params="joint_name initial_pos">
       <joint name="${joint_name}">
         <command_interface name="position"/>
         <command_interface name="velocity"/>
         <command_interface name="effort"/>
-        <state_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">${initial_pos}</param>
+        </state_interface>
         <state_interface name="velocity"/>
         <state_interface name="effort"/>
       </joint>
     </xacro:macro>
 
-    <xacro:configure_joint joint_name="fer_joint1" />
-    <xacro:configure_joint joint_name="fer_joint2" />
-    <xacro:configure_joint joint_name="fer_joint3" />
-    <xacro:configure_joint joint_name="fer_joint4" />
-    <xacro:configure_joint joint_name="fer_joint5" />
-    <xacro:configure_joint joint_name="fer_joint6" />
-    <xacro:configure_joint joint_name="fer_joint7" />
-    
-    <xacro:configure_joint joint_name="fer_finger_joint1" />
-    <joint name="fer_finger_joint2">
-      <state_interface name="position"/>
-      <state_interface name="velocity"/>
-      <state_interface name="effort"/>
-    </joint>
+    <xacro:configure_joint joint_name="fer_joint1" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint2" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint3" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint4" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint5" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint6" initial_pos="0.0" />
+    <xacro:configure_joint joint_name="fer_joint7" initial_pos="0.0" />
 
   </ros2_control>
 </robot>

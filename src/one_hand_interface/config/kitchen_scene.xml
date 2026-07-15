@@ -1,53 +1,107 @@
 <mujoco model="kitchen_scene">
-    <include file="mujoco_assets/panda.xml"/>
+    <include file="panda.xml" />
 
-    <statistic center="0 0 0.5" extent="2"/>
+    <statistic center="0 0 0.5" extent="2" />
 
+    <compiler inertiagrouprange="0 5" />
     <visual>
-        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
-        <rgba haze="0.15 0.25 0.35 1"/>
-        <global azimuth="120" elevation="-20"/>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.1 0.1 0.1" />
+        <rgba haze="0.15 0.25 0.35 1" />
+        <global azimuth="120" elevation="-20" />
     </visual>
 
+    <include file="k/kitchen.xml" />
+    <include file="tools/adapter_assets.xml" />
+
     <asset>
-        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
-        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
-                 markrgb="0.8 0.8 0.8" width="300" height="300"/>
-        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
-        <material name="table_mat" rgba="0.6 0.4 0.2 1"/>
-        <material name="cup_mat" rgba="0.8 0.1 0.1 1"/>
-        <material name="bowl_mat" rgba="0.1 0.3 0.8 1"/>
-        <material name="sponge_mat" rgba="0.9 0.9 0.1 1"/>
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+        <material name="wood_table" rgba="0.6 0.4 0.2 1" roughness="0.8" />
     </asset>
 
     <worldbody>
-        <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
         
-        <!-- Table -->
-        <body name="table" pos="0.5 0 0.2">
-            <!-- Table top height is 0.4m (0.2 pos + 0.2 size)-->
-            <geom name="table_top" type="box" size="0.4 0.6 0.025" pos="0 0 0.2" material="table_mat"/>
-            <geom name="table_leg1" type="box" size="0.025 0.025 0.1" pos="0.35 0.55 0.1" material="table_mat"/>
-            <geom name="table_leg2" type="box" size="0.025 0.025 0.1" pos="-0.35 0.55 0.1" material="table_mat"/>
-            <geom name="table_leg3" type="box" size="0.025 0.025 0.1" pos="0.35 -0.55 0.1" material="table_mat"/>
-            <geom name="table_leg4" type="box" size="0.025 0.025 0.1" pos="-0.35 -0.55 0.1" material="table_mat"/>
+        <light name="main_ceiling_light" directional="true" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2" pos="0 0 3" dir="0 0 -1" castshadow="true" />
+        <light name="fill_light_1" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="2 2 2" dir="-1 -1 -1" castshadow="false" />
+        <light name="fill_light_2" directional="true" diffuse="0.4 0.4 0.4" specular="0.1 0.1 0.1" pos="-2 -2 2" dir="1 1 -1" castshadow="false" />
+
+        <geom name="floor" pos="0 0 -0.85" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1" />
+        <geom name="pedestal" pos="-0.25 0 -0.225" size="0.1 0.1 0.625" type="box" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1" />
+    
+        
+        
+        <body name="clean_tools_table" pos="3.0 3.0 -0.375">
+            <geom type="box" size="0.2 0.8 0.475" material="wood_table" contype="0" conaffinity="0" />
         </body>
 
-        <!-- Objects on the table -->
-        <!-- Table top surface is at z=0.425 -->
-        <body name="cup" pos="0.5 0.2 0.475">
-            <freejoint/>
-            <geom name="cup_geom" type="box" size="0.04 0.04 0.05" material="cup_mat" mass="0.2"/>
-        </body>
-        
-        <body name="bowl" pos="0.6 -0.1 0.445">
-            <freejoint/>
-            <geom name="bowl_geom" type="cylinder" size="0.08 0.02" material="bowl_mat" mass="0.3"/>
-        </body>
-        
-        <body name="sponge" pos="0.4 0.0 0.435">
-            <freejoint/>
-            <geom name="sponge_geom" type="box" size="0.06 0.04 0.01" material="sponge_mat" mass="0.05"/>
-        </body>
     </worldbody>
+    
+    
+    <include file="o/brisk_tea/prefixed.xml" />
+    <include file="o/frypan/prefixed.xml" />
+    <include file="o/donut/prefixed.xml" />
+    <include file="o/coffee/prefixed.xml" />
+    <include file="o/mug/prefixed.xml" />
+    <include file="o/robosuite_objects/cereal.xml" />
+    <include file="o/robosuite_objects/milk.xml" />
+    <include file="o/robosuite_objects/bread.xml" />
+
+    
+    <include file="tools/active_tools/franka_hand.xml" />
+    <include file="tools/active_tools/robotiq_2f85.xml" />
+    <include file="tools/active_tools/cobot_pump.xml" />
+    <include file="tools/active_tools/power_drill.xml" />
+    <include file="tools/active_tools/shadow_dexee.xml" />
+    <include file="tools/active_tools/allegro_hand.xml" />
+    <include file="tools/active_tools/shadow_dex_ee.xml" />
+
+    <contact>
+        <exclude body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" />
+        <exclude body1="link7" body2="act_robotiq_2f85_robotiq_tool_connector" />
+        <exclude body1="link7" body2="act_robotiq_2f85_base" />
+        <exclude body1="link6" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" />
+        <exclude body1="link6" body2="act_robotiq_2f85_robotiq_tool_connector" />
+        <exclude body1="link6" body2="act_robotiq_2f85_base" />
+        <exclude body1="link7" body2="act_franka_hand_tool_physical_franka_hand" />
+        <exclude body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" />
+        <exclude body1="link7" body2="act_power_drill_tool_physical_power_drill" />
+        <exclude body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" />
+        <exclude body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" />
+        <exclude body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" />
+    </contact>
+
+    <equality>
+    
+    
+
+    
+    <weld name="tool_to_table_clean_franka_hand" body1="clean_tools_table" body2="act_franka_hand_tool_physical_franka_hand" active="true" />
+    <weld name="tool_to_table_soft_clean_franka_hand" body1="clean_tools_table" body2="act_franka_hand_tool_physical_franka_hand" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_franka_hand" body1="link7" body2="act_franka_hand_tool_physical_franka_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_robotiq_2f85" body1="clean_tools_table" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" active="true" />
+    <weld name="tool_to_table_soft_clean_robotiq_2f85" body1="clean_tools_table" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_robotiq_2f85" body1="link7" body2="act_robotiq_2f85_tool_physical_robotiq_2f85" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_cobot_pump" body1="clean_tools_table" body2="act_cobot_pump_tool_physical_cobot_pump" active="true" />
+    <weld name="tool_to_table_soft_clean_cobot_pump" body1="clean_tools_table" body2="act_cobot_pump_tool_physical_cobot_pump" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_cobot_pump" body1="link7" body2="act_cobot_pump_tool_physical_cobot_pump" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_power_drill" body1="clean_tools_table" body2="act_power_drill_tool_physical_power_drill" active="true" />
+    <weld name="tool_to_table_soft_clean_power_drill" body1="clean_tools_table" body2="act_power_drill_tool_physical_power_drill" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_power_drill" body1="link7" body2="act_power_drill_tool_physical_power_drill" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_shadow_dexee" body1="clean_tools_table" body2="act_shadow_dexee_tool_physical_shadow_dexee" active="true" />
+    <weld name="tool_to_table_soft_clean_shadow_dexee" body1="clean_tools_table" body2="act_shadow_dexee_tool_physical_shadow_dexee" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_shadow_dexee" body1="link7" body2="act_shadow_dexee_tool_physical_shadow_dexee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_allegro_hand" body1="clean_tools_table" body2="act_allegro_hand_tool_physical_allegro_hand" active="true" />
+    <weld name="tool_to_table_soft_clean_allegro_hand" body1="clean_tools_table" body2="act_allegro_hand_tool_physical_allegro_hand" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+    
+    <weld name="robot_to_tool_soft_clean_allegro_hand" body1="link7" body2="act_allegro_hand_tool_physical_allegro_hand" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="tool_to_table_clean_shadow_dex_ee" body1="clean_tools_table" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" active="true" />
+    <weld name="tool_to_table_soft_clean_shadow_dex_ee" body1="clean_tools_table" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /><weld name="robot_to_tool_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.005 1" solimp="0.99 0.999 0.001" />
+
+  <weld name="robot_to_tool_soft_clean_shadow_dex_ee" body1="link7" body2="act_shadow_dex_ee_tool_physical_shadow_dex_ee" relpose="0 0 0.107 0 1 0 0" active="false" solref="0.5 1" solimp="0.9 0.95 0.001" /></equality>
+
 </mujoco>

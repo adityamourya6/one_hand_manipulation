@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco>
+
+  <default>
+    <default class="franka_hand">
+      <material specular="0.5" shininess="0.25"/>
+      <default class="franka_finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" armature="0.1" damping="1"/>
+      </default>
+      <default class="franka_fingertip_pad_collision_1">
+        <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
+      </default>
+      <default class="franka_fingertip_pad_collision_2">
+        <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
+      </default>
+      <default class="franka_fingertip_pad_collision_3">
+        <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
+      </default>
+      <default class="franka_fingertip_pad_collision_4">
+        <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
+      </default>
+      <default class="franka_fingertip_pad_collision_5">
+        <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+
+    <!-- Franka hand palm meshes (absolute paths, no meshdir dependency) -->
+    <material name="franka_white"     rgba="1 1 1 1"/>
+    <material name="franka_off_white" rgba="0.901961 0.921569 0.929412 1"/>
+    <material name="franka_black"     rgba="0.25 0.25 0.25 1"/>
+    <mesh name="franka_hand_c"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand.stl"/>
+    <mesh name="franka_hand_0"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_0.obj"/>
+    <mesh name="franka_hand_1"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_1.obj"/>
+    <mesh name="franka_hand_2"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_2.obj"/>
+    <mesh name="franka_hand_3"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_3.obj"/>
+    <mesh name="franka_hand_4"  file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/hand_4.obj"/>
+
+    <mesh name="franka_finger_0" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/finger_0.obj"/>
+    <mesh name="franka_finger_1" file="/home/mourya/one_hand_ws/src/mujoco_menagerie/franka_emika_panda/assets/finger_1.obj"/>
+    
+    <!-- Custom Composite Male Adapter -->
+    
+  </asset>
+
+  <worldbody>
+    <!-- FRANKA HAND TOOL ASSEMBLY (world Z = up)
+         TOP:    robot arm connects to Franka palm flange (at body origin of adapter_top)
+         MIDDLE: slotted spool hangs on U-rack tines
+         BOTTOM: Franka fingers (the actual end effector)                         -->
+    <body pos="-0.675 0.45 0.503" quat="0 1 0 0" name="tool_physical_franka_hand">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+      <freejoint/>
+      <inertial mass="1.5" pos="0 0 -0.05" diaginertia="0.01 0.01 0.005"/>
+
+      <!-- ROBOT SIDE: Franka palm base (flange plate at body origin = top of assembly) -->
+      <body name="franka_hand_adapter_top" pos="0 0 0">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+        <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
+        <!-- VISUAL: Franka Hand Palm Base -->
+        <geom type="mesh" mesh="franka_hand_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_1" material="franka_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_2" material="franka_black" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_3" material="franka_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_4" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+        <geom type="mesh" mesh="franka_hand_c" group="3"/>
+
+        <!-- VISUAL: Franka Hand Base (MALE slotted pattern) flush with the flat back -->
+        <body name="franka_adapter_male_base" pos="0 0 -0.01">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+            <geom type="mesh" mesh="franka_adapter_male" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <!-- Physical Docking Spools (12x12mm Square Holes, Centered at Span 0.131m -> Y = +/- 0.0655m) -->
+            <!-- Physical Docking Spools (12x12mm Square Holes, Centered at Span 0.250m -> Y = +/- 0.125m) -->
+            <!-- LEFT SPOOL (+Y) -->
+            <geom type="box" size="0.015 0.04225 0.003" pos="0 0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_bridge" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.015 0.00115 0.003" pos="0 0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_outer" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_front" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_left_back" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            
+            <!-- RIGHT SPOOL (-Y) -->
+            <geom type="box" size="0.015 0.04225 0.003" pos="0 -0.07675 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_bridge" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.015 0.00115 0.003" pos="0 -0.13215 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_outer" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_front" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+            <geom type="box" size="0.0045 0.006 0.003" pos="-0.0105 -0.125 0" rgba="1 0 0 1" contype="1" conaffinity="1" group="2" name="spool_right_back" solref="0.001 1" solimp="0.99 0.99 0.001"/>
+        </body>
+
+        <body name="franka_hand_fingers" pos="0 0 0" childclass="franka_hand">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+          <body name="franka_left_finger" pos="0 0 0.0584">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+            <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+            <joint name="finger_joint1" class="franka_finger"/>
+            <geom type="mesh" mesh="franka_finger_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+            <geom type="mesh" mesh="franka_finger_1" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <geom type="mesh" mesh="franka_finger_0" group="3"/>
+            <geom class="franka_fingertip_pad_collision_1"/>
+            <geom class="franka_fingertip_pad_collision_2"/>
+            <geom class="franka_fingertip_pad_collision_3"/>
+            <geom class="franka_fingertip_pad_collision_4"/>
+            <geom class="franka_fingertip_pad_collision_5"/>
+          </body>
+          <body name="franka_right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+        <geom type="sphere" size="0.001" mass="0.01" group="4" contype="0" conaffinity="0" rgba="0 0 0 0"/>
+<geom type="sphere" size="0.001" mass="0.01" group="5" contype="0" conaffinity="0"/>
+            <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+            <joint name="finger_joint2" class="franka_finger"/>
+            <geom type="mesh" mesh="franka_finger_0" material="franka_off_white" contype="0" conaffinity="0" group="2"/>
+            <geom type="mesh" mesh="franka_finger_1" material="franka_black" contype="0" conaffinity="0" group="2"/>
+            <geom type="mesh" mesh="franka_finger_0" group="3"/>
+            <geom class="franka_fingertip_pad_collision_1"/>
+            <geom class="franka_fingertip_pad_collision_2"/>
+            <geom class="franka_fingertip_pad_collision_3"/>
+            <geom class="franka_fingertip_pad_collision_4"/>
+            <geom class="franka_fingertip_pad_collision_5"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="franka_hand_adapter_top" body2="franka_left_finger"/>
+    <exclude body1="franka_hand_adapter_top" body2="franka_right_finger"/>
+  </contact>
+
+  <tendon>
+    <fixed name="franka_split">
+      <joint joint="finger_joint1" coef="0.5"/>
+      <joint joint="finger_joint2" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/>
+  </equality>
+
+  
+</mujoco>
